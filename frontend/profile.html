@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile – Sip & Serve Café</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main class="dashboard-wrapper">
+    <div class="dashboard-grid">
+      <!-- Sidebar navigation -->
+      <aside class="dashboard-sidebar">
+        <div class="user-summary">
+          <div id="dash-user-avatar" class="user-avatar-placeholder">U</div>
+          <h4 id="dash-user-name">Jane Doe</h4>
+          <p id="dash-user-email" style="font-size: 0.85rem; color: var(--gray);">jane@example.com</p>
+        </div>
+        <div class="sidebar-menu">
+          <a href="customerDashboard.html" class="sidebar-link">Dashboard Home</a>
+          <a href="orderHistory.html" class="sidebar-link">Order History</a>
+          <a href="reservation.html" class="sidebar-link">My Bookings</a>
+          <a href="rewards.html" class="sidebar-link">Loyalty Points</a>
+          <a href="profile.html" class="sidebar-link active">Profile Details</a>
+          <a href="notifications.html" class="sidebar-link">Notification Center</a>
+        </div>
+      </aside>
+
+      <!-- Edit Profile form -->
+      <section class="dashboard-card">
+        <h3>Edit Profile Details</h3>
+        
+        <div id="profile-alert" class="alert"></div>
+
+        <form id="profile-edit-form" style="margin-top: 1.5rem;">
+          <div class="form-group">
+            <label for="profile-name">Full Name</label>
+            <input type="text" id="profile-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="profile-phone">Phone Number</label>
+            <input type="tel" id="profile-phone" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="profile-address">Delivery Address</label>
+            <input type="text" id="profile-address" class="form-control" placeholder="Street Address, Apt Number">
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Save Changes</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

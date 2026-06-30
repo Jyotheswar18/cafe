@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Payment – Sip & Serve Café</title>
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+  <header id="main-header"></header>
+
+  <main>
+    <div class="form-wrapper" style="max-width: 500px;">
+      <h2 style="font-family: var(--font-heading);">Simulated Checkout</h2>
+      <p>Your payment transaction is secured using mock-up gateways.</p>
+
+      <div
+        style="background: var(--light); padding: 1.2rem; border-radius: var(--radius); text-align: center; margin-bottom: 2rem;">
+        <span style="font-size: 0.9rem; color: var(--gray); uppercase; font-weight: 600;">Total Payable Amount</span>
+        <h3 id="payment-total-amount"
+          style="font-size: 2.2rem; color: var(--primary); margin-top: 0.2rem; font-family: var(--font-body); font-weight: 700;">
+          $0.00</h3>
+      </div>
+
+      <form id="payment-form">
+        <div class="form-group">
+          <label>Choose Payment Method</label>
+          <div style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.5rem;">
+            <label class="option-btn">
+              <input type="radio" name="payment-method" value="Card" checked onclick="togglePaymentFields('Card')">
+              Credit / Debit Card 💳
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="payment-method" value="UPI" onclick="togglePaymentFields('UPI')"> UPI / QR Scan
+              (GooglePay, PhonePe) 📱
+            </label>
+            <label class="option-btn">
+              <input type="radio" name="payment-method" value="Cash" onclick="togglePaymentFields('Cash')"> Cash on
+              Delivery / Counter Pay 💵
+            </label>
+          </div>
+        </div>
+
+        <!-- Card Fields -->
+        <div id="card-payment-fields">
+          <div class="form-group">
+            <label for="pay-card-number">Card Number</label>
+            <input type="text" id="pay-card-number" class="form-control" placeholder="4111 2222 3333 4444"
+              minlength="16" maxlength="16">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="pay-card-expiry">Expiry Date</label>
+              <input type="text" id="pay-card-expiry" class="form-control" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="form-group">
+              <label for="pay-card-cvv">CVV</label>
+              <input type="password" id="pay-card-cvv" class="form-control" placeholder="•••" maxlength="3">
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI Fields -->
+        <div id="upi-payment-fields"
+          style="display: none; text-align: center; padding: 1.5rem; background: var(--light); border-radius: var(--radius); border: 1px dashed rgba(0,0,0,0.1); margin-bottom: 1.5rem;">
+          <p style="margin-bottom: 1rem; font-weight: 500;">Simulated UPI QR Code Scan</p>
+          <div
+            style="width: 120px; height: 120px; background: #ddd; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 3rem; border-radius: var(--radius-sm);">
+            QR</div>
+          <p style="font-size: 0.8rem; color: var(--gray); margin-top: 1rem;">Scan from GPay, Paytm, or PhonePe apps to
+            complete transfer.</p>
+        </div>
+
+        <!-- Cash Details -->
+        <div id="cash-payment-fields"
+          style="display: none; padding: 1.2rem; background: var(--light); border-radius: var(--radius); margin-bottom: 1.5rem;">
+          <p style="font-size: 0.9rem; color: var(--gray);">No upfront online transaction is required. Please settle
+            this amount in cash on order delivery or takeaway counter pickup.</p>
+        </div>
+
+        <button type="submit" id="pay-submit-btn" class="btn btn-primary"
+          style="width: 100%; margin-top: 1rem; justify-content: center; padding: 1rem;">Confirm & Pay Now</button>
+      </form>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/payment.js"></script>
+  <script>
+    function togglePaymentFields(method) {
+      const card = document.getElementById('card-payment-fields');
+      const upi = document.getElementById('upi-payment-fields');
+      const cash = document.getElementById('cash-payment-fields');
+
+      if (method === 'Card') {
+        card.style.display = 'block';
+        upi.style.display = 'none';
+        cash.style.display = 'none';
+      } else if (method === 'UPI') {
+        card.style.display = 'none';
+        upi.style.display = 'block';
+        cash.style.display = 'none';
+      } else {
+        card.style.display = 'none';
+        upi.style.display = 'none';
+        cash.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+
+</html>

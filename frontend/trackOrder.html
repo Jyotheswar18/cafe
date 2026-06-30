@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order – Sip & Serve Café</title>
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .track-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+    
+    /* Timeline styles matching mockup */
+    .timeline-container {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .timeline-progress-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      position: relative;
+      margin-top: 2rem;
+    }
+    .timeline-line {
+      position: absolute;
+      left: 17px;
+      top: 10px;
+      width: 3px;
+      height: calc(100% - 40px);
+      background: var(--gray-light);
+      z-index: 1;
+    }
+    .timeline-line-filled {
+      position: absolute;
+      left: 17px;
+      top: 10px;
+      width: 3px;
+      height: 33%; /* filled to step 2 */
+      background: var(--primary);
+      z-index: 2;
+    }
+    .timeline-step {
+      display: flex;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 3;
+    }
+    .timeline-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gray-light);
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .timeline-step.completed .timeline-icon {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .timeline-step.active .timeline-icon {
+      background: #faf2eb;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .timeline-content h5 {
+      margin: 0 0 0.2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .timeline-content p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.4;
+    }
+    
+    /* Right column widgets */
+    .pickup-location-card {
+      background: #faf7f5;
+      border: 1px solid #ebdcd0;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .location-pin-icon {
+      background: #f3e3d3;
+      padding: 0.6rem;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .track-summary-card {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .track-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      font-size: 0.85rem;
+      border-bottom: 1px dashed var(--gray-light);
+    }
+    .track-summary-row:last-of-type {
+      border-bottom: none;
+    }
+    
+    .upsell-card {
+      background: #faf2eb;
+      border: 1px solid #ebdcd0;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    
+    @media (max-width: 900px) {
+      .track-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main class="track-grid">
+    <!-- Left Column: Status tracker steps -->
+    <div>
+      <a href="menu.html" style="font-size:0.85rem; color:var(--gray); font-weight:600; display:flex; align-items:center; gap:0.3rem; margin-bottom:1.5rem;">← Back to Menu</a>
+      
+      <span style="font-size:0.75rem; background:var(--secondary); color:var(--dark); padding:0.2rem 0.6rem; border-radius:50px; font-weight:700;" id="track-order-no">Order #SS-89231</span>
+      <span style="font-size:0.75rem; color:var(--gray); margin-left:0.8rem;" id="track-order-time">Placed at 10:45 AM</span>
+
+      <h1 style="font-family:var(--font-heading); font-size: 2.8rem; line-height: 1.15; margin: 1rem 0 0.8rem;">Your brew is being<br><span style="color:var(--primary); font-style:italic;">perfected.</span></h1>
+      <p style="color:var(--gray); font-size: 0.95rem; line-height: 1.5; margin-bottom: 2rem;">We're crafting your artisan coffee with care. Our barista just started steaming your milk!</p>
+
+      <div class="timeline-container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+          <h4 style="margin:0; font-family:var(--font-heading); font-size:1.1rem;">Preparation Progress</h4>
+          <div style="text-align:right;">
+            <span style="color:var(--primary); font-weight:800; font-size:1.3rem; display:block; line-height:1;">8 mins</span>
+            <span style="font-size:0.65rem; color:var(--gray); text-transform:uppercase; font-weight:700;">Est. Remaining</span>
+          </div>
+        </div>
+
+        <div class="timeline-progress-row">
+          <div class="timeline-line"></div>
+          <div class="timeline-line-filled"></div>
+
+          <!-- Step 1 -->
+          <div class="timeline-step completed">
+            <div class="timeline-icon">✓</div>
+            <div class="timeline-content">
+              <h5>Order Confirmed</h5>
+              <p>We've received your order and sent it to our baristas.</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="timeline-step active">
+            <div class="timeline-icon">☕</div>
+            <div class="timeline-content">
+              <h5 style="color:var(--primary);">Preparing Your Order</h5>
+              <p>Our barista is grinding fresh beans and preparing your breakfast.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="timeline-step">
+            <div class="timeline-icon">3</div>
+            <div class="timeline-content">
+              <h5>Ready for Pick-up</h5>
+              <p>Grab your hot beverage from the 'Quick Pick' counter.</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="timeline-step">
+            <div class="timeline-icon">4</div>
+            <div class="timeline-content">
+              <h5>Order Completed</h5>
+              <p>Enjoy your perfect Sip & Serve experience!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:1rem; margin-top:2rem;">
+        <button class="btn btn-primary" style="padding:0.7rem 1.5rem; border-radius:50px; background:var(--primary); font-weight:700;">💬 Contact Support</button>
+        <button class="btn btn-outline" style="padding:0.7rem 1.5rem; border-radius:50px; font-weight:700; border-color:var(--gray-light); color:var(--dark);">Modify Order</button>
+      </div>
+    </div>
+
+    <!-- Right Column: Location details and Order summary accordion -->
+    <div>
+      <!-- Pickup Location -->
+      <div class="pickup-location-card">
+        <div class="location-pin-icon">📍</div>
+        <div>
+          <h4 style="margin:0 0 0.2rem; font-size:0.95rem; font-weight:700;">Pickup Location</h4>
+          <p style="font-size:0.8rem; color:var(--dark); margin:0 0 0.4rem; line-height:1.4;">Sip & Serve - Downtown Branch<br>123 Barista Lane, Coffee City</p>
+          <a href="#" style="font-size:0.75rem; color:var(--primary); font-weight:700;">Open in Maps ›</a>
+        </div>
+      </div>
+
+      <!-- Order Summary details -->
+      <div class="track-summary-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; border-bottom:1px solid var(--gray-light); padding-bottom:0.8rem;">
+          <h4 style="margin:0; font-family:var(--font-heading); font-size:1rem;">Order Summary</h4>
+          <span style="font-size:0.75rem; background:var(--gray-light); padding:0.1rem 0.5rem; border-radius:50px;" id="track-summary-qty">4 items</span>
+        </div>
+
+        <div id="track-summary-items-list">
+          <!-- Populated dynamically -->
+          <div class="track-summary-row">
+            <div>
+              <p style="font-weight:600; margin:0;">Bourbon Vanilla Latte <span style="font-size:0.75rem; color:var(--gray);">x1</span></p>
+              <span style="font-size:0.7rem; color:var(--gray);">Large, Oat Milk, Extra Hot</span>
+            </div>
+            <span style="font-weight:700;">$6.50</span>
+          </div>
+          <div class="track-summary-row">
+            <div>
+              <p style="font-weight:600; margin:0;">Almond Croissant <span style="font-size:0.75rem; color:var(--gray);">x2</span></p>
+              <span style="font-size:0.7rem; color:var(--gray);">Warmed</span>
+            </div>
+            <span style="font-weight:700;">$9.00</span>
+          </div>
+          <div class="track-summary-row">
+            <div>
+              <p style="font-weight:600; margin:0;">Avocado Toast <span style="font-size:0.75rem; color:var(--gray);">x1</span></p>
+              <span style="font-size:0.7rem; color:var(--gray);">Added Poached Egg, Sourdough</span>
+            </div>
+            <span style="font-weight:700;">$12.50</span>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--gray-light); padding-top:1rem; margin-top:1rem; display:flex; flex-direction:column; gap:0.4rem; font-size:0.8rem;">
+          <div style="display:flex; justify-content:space-between; color:var(--gray);">
+            <span>Subtotal</span>
+            <span id="track-subtotal">$28.00</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; color:var(--gray);">
+            <span>Sales Tax</span>
+            <span id="track-tax">$2.52</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid var(--gray-light); padding-top:0.8rem; margin-top:0.4rem;">
+            <div>
+              <p style="margin:0; font-weight:700; font-size:0.85rem;">Total Paid</p>
+              <span style="font-size:0.65rem; color:var(--gray); display:flex; align-items:center; gap:0.3rem;">💳 VISA •••• 4242 <br>Paid via Apple Pay</span>
+            </div>
+            <span id="track-total" style="font-size:1.2rem; font-weight:800; color:var(--primary);">$30.52</span>
+          </div>
+        </div>
+
+        <button onclick="window.print()" class="btn btn-outline" style="width:100%; justify-content:center; padding:0.4rem; font-size:0.8rem; border-color:var(--gray-light); color:var(--gray); margin-top:1.2rem; border-radius:var(--radius-sm);">Invoice</button>
+      </div>
+
+      <!-- Upsell promo -->
+      <div class="upsell-card">
+        <h4 style="margin:0 0 0.5rem; font-family:var(--font-heading); font-size:1rem; color:var(--primary);">Hungry for more?</h4>
+        <p style="font-size:0.8rem; color:var(--gray); margin-bottom:1rem; line-height:1.4;">Add a pastry to your active order for <strong>15% off</strong> while it's still preparing!</p>
+        <a href="menu.html" style="font-size:0.8rem; color:var(--primary); font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">Browse Pastries ›</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load current tracking order from localStorage if available
+      const lastOrder = JSON.parse(localStorage.getItem('lastOrder') || 'null');
+      if (lastOrder) {
+        document.getElementById('track-order-no').innerText = `Order #SS-${lastOrder._id.substr(-5).toUpperCase()}`;
+        
+        const dateStr = lastOrder.createdAt ? new Date(lastOrder.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '10:45 AM';
+        document.getElementById('track-order-time').innerText = `Placed at ${dateStr}`;
+        
+        const countBadge = document.getElementById('track-summary-qty');
+        if (countBadge) {
+          const totalQty = lastOrder.items.reduce((sum, item) => sum + item.quantity, 0);
+          countBadge.innerText = `${totalQty} item${totalQty !== 1 ? 's' : ''}`;
+        }
+        
+        const container = document.getElementById('track-summary-items-list');
+        if (container) {
+          container.innerHTML = lastOrder.items.map(item => {
+            const sizeText = item.size ? `${item.size}` : 'Regular';
+            return `
+              <div class="track-summary-row">
+                <div>
+                  <p style="font-weight:600; margin:0;">${item.name} <span style="font-size:0.75rem; color:var(--gray);">x${item.quantity}</span></p>
+                  <span style="font-size:0.7rem; color:var(--gray);">${sizeText}</span>
+                </div>
+                <span style="font-weight:700;">$${(item.unitPrice * item.quantity).toFixed(2)}</span>
+              </div>
+            `;
+          }).join('');
+        }
+        
+        const sub = lastOrder.subtotal || (lastOrder.total - lastOrder.tax);
+        document.getElementById('track-subtotal').innerText = `$${sub.toFixed(2)}`;
+        document.getElementById('track-tax').innerText = `$${lastOrder.tax.toFixed(2)}`;
+        document.getElementById('track-total').innerText = `$${lastOrder.total.toFixed(2)}`;
+      }
+    });
+  </script>
+</body>
+</html>

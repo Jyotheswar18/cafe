@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up – Sip & Serve Café</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <main class="auth-split-container">
+    <!-- Left Banner Half -->
+    <section class="auth-split-banner">
+      <div class="logo">
+        <a href="home.html" style="color: var(--white); font-weight:800; font-size:1.4rem;">☕ Sip & Serve</a>
+      </div>
+      
+      <div class="auth-banner-title-block">
+        <div class="auth-banner-logo-circle">
+          <span style="font-size: 2.2rem; color: var(--primary);">☕</span>
+        </div>
+        <h2>The Perfect Brew<br>Awaits Your Arrival.</h2>
+        <p>Join our community of coffee enthusiasts. Experience ethically sourced beans and artisanal pastries delivered to your table or door.</p>
+        <div class="auth-banner-pills">
+          <span class="auth-pill">🏆 Award Winning Baristas</span>
+          <span class="auth-pill">🌱 Premium Arabica Beans</span>
+        </div>
+      </div>
+
+      <div style="font-size: 0.8rem; opacity: 0.7; font-style: italic; text-align: center; width: 100%;">
+        "Life begins after coffee."
+      </div>
+    </section>
+
+    <!-- Right Form Half -->
+    <section class="auth-split-form-panel">
+      
+      <div class="auth-card-body" style="max-width: 460px;">
+        <div class="auth-logo-header">
+          <h3>☕ Sip & <span>Serve</span></h3>
+        </div>
+
+        <div class="auth-form-title">
+          <h4>Create your Account</h4>
+          <p>Please enter your details to continue your journey.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tab-buttons">
+          <button class="auth-tab" onclick="location.href='index.html'">Sign In</button>
+          <button class="auth-tab active" onclick="location.href='register.html'">Create Account</button>
+        </div>
+
+        <div id="auth-error" class="alert alert-danger"></div>
+
+        <form id="register-form" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <div class="input-with-icon">
+              <span class="input-icon">👤</span>
+              <input type="text" id="reg-name" class="form-control" placeholder="Jane Doe" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <div class="input-with-icon">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="reg-email" class="form-control" placeholder="jane@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-phone">Contact Number</label>
+            <div class="input-with-icon">
+              <span class="input-icon">📞</span>
+              <input type="tel" id="reg-phone" class="form-control" placeholder="+1 (555) 019-2834" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-address">Delivery Address</label>
+            <div class="input-with-icon">
+              <span class="input-icon">📍</span>
+              <input type="text" id="reg-address" class="form-control" placeholder="123 Main St, Apt 4B">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="reg-password" class="form-control" placeholder="At least 6 characters" minlength="6" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem; margin-top: 1rem; border-radius: 50px; font-weight:700;">Sign Up</button>
+        </form>
+
+        <p style="margin-top: 1.5rem; font-size: 0.85rem; text-align: center; color: var(--gray);">Already have an account? <a href="index.html" style="color: var(--primary); font-weight: 700;">Sign in here</a></p>
+      </div>
+
+      <div style="position: absolute; bottom: 2rem; right: 2rem; font-size: 0.75rem; color: var(--gray);">
+        © 2026 Sip & Serve Café. All rights reserved.
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

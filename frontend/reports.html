@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Analytics – Admin Workspace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main class="admin-wrapper">
+    <div class="admin-grid">
+      <!-- Admin Sidebar -->
+      <aside class="admin-sidebar">
+        <h3>Cafe Admin Workspace</h3>
+        <nav class="admin-menu">
+          <a href="adminDashboard.html" class="admin-link">Dashboard Overview</a>
+          <a href="adminMenu.html" class="admin-link">Manage Menu</a>
+          <a href="adminOrders.html" class="admin-link">Manage Orders</a>
+          <a href="adminReservations.html" class="admin-link">Manage Reservations</a>
+          <a href="adminInventory.html" class="admin-link">Manage Inventory</a>
+          <a href="adminCustomers.html" class="admin-link">Manage Customers</a>
+          <a href="adminOffers.html" class="admin-link">Manage Offers</a>
+          <a href="reports.html" class="admin-link active">Sales Analytics</a>
+        </nav>
+      </aside>
+
+      <!-- Main Reports Panel -->
+      <section id="sales-report-container">
+        <h2 style="font-family: var(--font-heading); margin-bottom: 2rem;">Sales & Revenue Analytics</h2>
+        
+        <div class="kpi-row">
+          <div class="kpi-card" style="background: #e8f5e9;">
+            <span class="number" id="report-sales-revenue" style="color: #2e7d32;">$0.00</span>
+            <span class="label">Aggregate Gross Revenue</span>
+          </div>
+          <div class="kpi-card" style="background: #e3f2fd;">
+            <span class="number" id="report-sales-orders" style="color: #1565c0;">0</span>
+            <span class="label">Completed Sales Receipts</span>
+          </div>
+        </div>
+
+        <div class="admin-card" style="margin-top: 2rem;">
+          <h3>Product Performance Breakdowns</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Menu Product Name</th>
+                  <th>Units Dispensed</th>
+                  <th>Aggregated Revenue</th>
+                </tr>
+              </thead>
+              <tbody id="report-items-table-body">
+                <tr>
+                  <td colspan="3" style="text-align: center;">Fetching statistics data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

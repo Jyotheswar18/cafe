@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – Sip & Serve Café</title>
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .admin-three-columns {
+      display: grid;
+      grid-template-columns: 240px 1fr 320px;
+      gap: 2rem;
+      max-width: 1440px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .admin-sidebar {
+      background-color: var(--white);
+      border: 1px solid var(--gray-light);
+      padding: 2rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: none;
+      color: var(--dark);
+    }
+    .admin-sidebar h3 {
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--gray-light);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+      text-align: left;
+    }
+    .admin-link {
+      color: var(--gray);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 1rem;
+      font-weight: 500;
+    }
+    .admin-link:hover, .admin-link.active {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+    
+    /* Inventory Alerts styling */
+    .alert-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .alert-item-row:last-child {
+      border-bottom: none;
+    }
+    .alert-bar-container {
+      flex: 1;
+      margin: 0 1.2rem;
+    }
+    
+    @media (max-width: 1200px) {
+      .admin-three-columns {
+        grid-template-columns: 220px 1fr;
+      }
+      .admin-right-sidebar {
+        display: none;
+      }
+    }
+    @media (max-width: 768px) {
+      .admin-three-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main class="admin-three-columns">
+    
+    <!-- 1. Left Sidebar Navigation -->
+    <aside class="admin-sidebar" style="height: fit-content;">
+      <h3>☕ Admin Center</h3>
+      <nav class="admin-menu">
+        <a href="adminDashboard.html" class="admin-link active">Analytics</a>
+        <a href="adminOrders.html" class="admin-link">Orders</a>
+        <a href="adminMenu.html" class="admin-link">Menu Mgmt</a>
+        <a href="adminReservations.html" class="admin-link">Reservations</a>
+        <a href="adminInventory.html" class="admin-link">Inventory</a>
+        <a href="adminCustomers.html" class="admin-link">Customers</a>
+        <a href="adminOffers.html" class="admin-link">Offers</a>
+        <a href="reports.html" class="admin-link">Reports</a>
+        <button onclick="logoutUser()" class="admin-link" style="border: none; background: none; width: 100%; text-align: left; cursor: pointer; color: var(--danger); margin-top: 2rem;">Logout</button>
+      </nav>
+    </aside>
+
+    <!-- 2. Middle Panel Feed -->
+    <section>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin:0;">Admin Overview</h2>
+          <p style="color:var(--gray); font-size: 0.9rem; margin:0;">Welcome back, Admin. Here's what's happening at Sip & Serve today.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <input type="text" value="Oct 24 - Oct 30" class="form-control" style="width:140px; padding:0.4rem 0.8rem; font-size:0.8rem; border-radius:50px; text-align:center;" readonly>
+          <a href="reports.html" class="btn btn-primary" style="padding: 0.4rem 1rem; font-size:0.8rem; background: var(--primary);">Download Report</a>
+        </div>
+      </div>
+
+      <!-- KPI Widgets Row -->
+      <div class="kpi-row">
+        <div class="kpi-card" style="background:#fff;">
+          <span class="number" id="admin-kpi-revenue" style="color:var(--dark); font-size: 1.8rem;">$42,850.00</span>
+          <span class="label" style="font-size:0.75rem;">Total Revenue <strong style="color:var(--success);">↗ +12.5%</strong></span>
+        </div>
+        <div class="kpi-card" style="background:#fff;">
+          <span class="number" id="admin-kpi-orders" style="color:var(--dark); font-size: 1.8rem;">856</span>
+          <span class="label" style="font-size:0.75rem;">New Orders <strong style="color:var(--success);">↗ +5.2%</strong></span>
+        </div>
+        <div class="kpi-card" style="background:#fff;">
+          <span class="number" id="admin-kpi-customers" style="color:var(--dark); font-size: 1.8rem;">1,240</span>
+          <span class="label" style="font-size:0.75rem;">Active Customers <strong style="color:var(--danger);">↘ -2.4%</strong></span>
+        </div>
+        <div class="kpi-card" style="background:#fff;">
+          <span class="number" id="admin-kpi-reservations" style="color:var(--dark); font-size: 1.8rem;">48</span>
+          <span class="label" style="font-size:0.75rem;">Table Reservations <strong style="color:var(--success);">↗ +18.7%</strong></span>
+        </div>
+      </div>
+
+      <!-- Revenue Trends chart placeholder -->
+      <div class="admin-card" style="margin-bottom: 2rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h3 style="border-left:none; padding-left:0; font-size:1.2rem; margin:0;">Revenue Trends</h3>
+          <div style="display:flex; gap:0.3rem;">
+            <button class="btn btn-secondary" style="padding:0.2rem 0.5rem; font-size:0.75rem;">Weekly</button>
+            <button class="btn btn-outline" style="padding:0.2rem 0.5rem; font-size:0.75rem;">Monthly</button>
+          </div>
+        </div>
+        <!-- Mock graph chart line -->
+        <div style="height: 180px; background: linear-gradient(rgba(193,106,27,0.05), transparent); border-bottom: 2px solid var(--primary); border-radius: var(--radius-sm); position:relative; overflow:hidden; display:flex; align-items:flex-end;">
+          <svg viewBox="0 0 500 100" style="position:absolute; width:100%; height:100%; top:0; left:0;">
+            <path d="M0,80 Q100,20 200,60 T400,30 T500,40" fill="none" stroke="var(--primary)" stroke-width="3"></path>
+          </svg>
+          <div style="display:flex; justify-content:space-between; width:100%; padding:0.5rem 1rem; font-size:0.75rem; color:var(--gray); z-index:10;">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders list table -->
+      <div class="admin-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+          <h3 style="border-left:none; padding-left:0; font-size:1.2rem; margin:0;">Recent Orders</h3>
+          <a href="adminOrders.html" style="font-size:0.8rem; color:var(--primary); font-weight:600;">View All</a>
+        </div>
+        <div id="admin-recent-orders-list">
+          <!-- Loaded dynamically by admin.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Right Sidebar Alerts & actions -->
+    <aside class="admin-right-sidebar">
+      <!-- Popular hours -->
+      <div class="admin-card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+        <h4 style="font-family: var(--font-heading); margin-bottom: 1rem; font-size: 1.05rem;">Popular Hours</h4>
+        <div style="height: 120px; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.4rem; padding-bottom: 0.5rem;">
+          <div style="height: 40%; background: #faedcd; width: 10px; border-radius: 5px;"></div>
+          <div style="height: 70%; background: #faedcd; width: 10px; border-radius: 5px;"></div>
+          <div style="height: 95%; background: var(--primary); width: 10px; border-radius: 5px;"></div>
+          <div style="height: 60%; background: #faedcd; width: 10px; border-radius: 5px;"></div>
+          <div style="height: 50%; background: #faedcd; width: 10px; border-radius: 5px;"></div>
+          <div style="height: 85%; background: var(--primary); width: 10px; border-radius: 5px;"></div>
+          <div style="height: 45%; background: #faedcd; width: 10px; border-radius: 5px;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--gray);">
+          <span>8am</span><span>12pm</span><span>4pm</span><span>8pm</span>
+        </div>
+      </div>
+
+      <!-- Inventory Alerts -->
+      <div class="admin-card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+        <h4 style="font-family: var(--font-heading); margin-bottom: 1rem; font-size: 1.05rem; color: var(--danger); display:flex; align-items:center; gap:0.4rem;">⚠️ Inventory Alerts</h4>
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <div class="alert-item-row">
+            <div>
+              <p style="font-size:0.8rem; font-weight:600;">Espresso Beans</p>
+              <span style="font-size:0.75rem; color:var(--danger);">1.2kg left</span>
+            </div>
+            <a href="adminInventory.html" style="font-size:0.75rem; color:var(--primary); font-weight:600;">Restock</a>
+          </div>
+          <div class="alert-item-row">
+            <div>
+              <p style="font-size:0.8rem; font-weight:600;">Whole Oat Milk</p>
+              <span style="font-size:0.75rem; color:var(--danger);">4 cartons left</span>
+            </div>
+            <a href="adminInventory.html" style="font-size:0.75rem; color:var(--primary); font-weight:600;">Restock</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="admin-card" style="padding: 1.5rem;">
+        <h4 style="font-family: var(--font-heading); margin-bottom: 1rem; font-size: 1.05rem;">Quick Actions</h4>
+        <div style="display:flex; flex-direction:column; gap:0.8rem;">
+          <a href="adminMenu.html" class="btn btn-primary" style="justify-content:center; padding:0.6rem; font-size:0.85rem; background: var(--primary);">+ Add Menu Item</a>
+          <button class="btn btn-outline" style="justify-content:center; padding:0.6rem; font-size:0.85rem; border-color: var(--primary); color: var(--primary);">New Announcement</button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

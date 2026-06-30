@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Bookings – Admin Workspace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main class="admin-wrapper">
+    <div class="admin-grid">
+      <!-- Admin Sidebar -->
+      <aside class="admin-sidebar">
+        <h3>Cafe Admin Workspace</h3>
+        <nav class="admin-menu">
+          <a href="adminDashboard.html" class="admin-link">Dashboard Overview</a>
+          <a href="adminMenu.html" class="admin-link">Manage Menu</a>
+          <a href="adminOrders.html" class="admin-link">Manage Orders</a>
+          <a href="adminReservations.html" class="admin-link active">Manage Reservations</a>
+          <a href="adminInventory.html" class="admin-link">Manage Inventory</a>
+          <a href="adminCustomers.html" class="admin-link">Manage Customers</a>
+          <a href="adminOffers.html" class="admin-link">Manage Offers</a>
+          <a href="reports.html" class="admin-link">Sales Analytics</a>
+        </nav>
+      </aside>
+
+      <!-- Main panel -->
+      <section class="admin-card">
+        <h3>Table Reservations Registry</h3>
+        
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Table Allocated</th>
+                <th>Customer Name</th>
+                <th>Booking Date</th>
+                <th>Time Slot</th>
+                <th>Guests</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-reservations-table-body">
+              <tr>
+                <td colspan="6" style="text-align: center;">Fetching reservations logs...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

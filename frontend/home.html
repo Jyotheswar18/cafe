@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sip & Serve – Premium Smart Café</title>
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'index.html'; // index.html is the Login page
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Hero Banner styles matching mockup exactly */
+    .mock-hero-banner {
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200') no-repeat center center/cover;
+      padding: 7rem 2rem;
+      text-align: center;
+      color: var(--white);
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .mock-hero-banner .badge-pill {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(5px);
+    }
+    .mock-hero-banner h1 {
+      font-size: 3.5rem;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      font-weight: 800;
+    }
+    .mock-hero-banner h1 span {
+      color: var(--primary);
+    }
+    .mock-hero-banner p {
+      font-size: 1.05rem;
+      max-width: 650px;
+      line-height: 1.6;
+      opacity: 0.95;
+      margin-bottom: 2.2rem;
+    }
+    .mock-hero-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    /* Explore Our Menu Card */
+    .explore-menu-card {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius);
+      padding: 2rem;
+      max-width: 1200px;
+      margin: -40px auto 4rem;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .explore-left-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .explore-left-info p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 1.2rem;
+    }
+    .explore-bubbles-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+    .bubble-item {
+      flex: 1;
+      background: #faf7f5;
+      border: 1px solid #ebdcd0;
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .bubble-item:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .bubble-item-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .bubble-item h5 {
+      font-size: 0.85rem;
+      margin-bottom: 0.2rem;
+      font-weight: 700;
+    }
+    .bubble-item span {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+    .bubble-item:hover span {
+      color: rgba(255,255,255,0.8);
+    }
+    
+    /* Featured Favorites section override */
+    .featured-section {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 2rem;
+    }
+    .featured-grid-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.8rem;
+    }
+    .fav-card {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .fav-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    }
+    .fav-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .fav-badge {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      background: var(--white);
+      padding: 0.2rem 0.5rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .fav-body {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .fav-body h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+    }
+    .fav-body p {
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-bottom: 1.2rem;
+      line-height: 1.4;
+    }
+    .fav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    
+    /* Loyalty Card section styles */
+    .loyalty-card-section {
+      background: #faf2eb;
+      border-top: 1px solid #ebdcd0;
+      border-bottom: 1px solid #ebdcd0;
+      padding: 4.5rem 2rem;
+    }
+    .loyalty-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .loyalty-left h4 {
+      color: var(--primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.8rem;
+    }
+    .loyalty-left h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .loyalty-left p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .loyalty-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .loyalty-feature-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .loyalty-feature-icon {
+      background: var(--primary);
+      color: var(--white);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .loyalty-feature-item h5 {
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+    .loyalty-feature-item p {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin: 0;
+    }
+    .mock-visual-card {
+      background: var(--white);
+      border: 1px solid #ebdcd0;
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    
+    /* Newsletter box */
+    .newsletter-section-block {
+      background: var(--primary);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem 3rem;
+      max-width: 1200px;
+      margin: 4rem auto;
+      text-align: center;
+    }
+    
+    @media (max-width: 1024px) {
+      .featured-grid-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 900px) {
+      .explore-menu-card, .loyalty-container {
+        grid-template-columns: 1fr;
+      }
+      .mock-hero-banner h1 {
+        font-size: 2.5rem;
+      }
+      .explore-bubbles-row {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Header -->
+  <header id="main-header"></header>
+
+  <main>
+    <!-- 1. Hero Banner overlay style -->
+    <section class="mock-hero-banner">
+      <span class="badge-pill">Welcome to our cozy coffee nook</span>
+      <h1>Sip the Craft,<br><span>Serve the Soul.</span></h1>
+      <p>Experience the premium coffee brewed from ethically sourced beans and delicious snacks designed for your morning ritual.</p>
+      <div class="mock-hero-buttons">
+        <a href="menu.html" class="btn" style="background: var(--primary); color: var(--white); font-weight:700; border-radius:50px; padding:0.8rem 1.8rem;">Order online now</a>
+        <a href="reservation.html" class="btn" style="background: var(--white); color: var(--dark); font-weight:700; border-radius:50px; padding:0.8rem 1.8rem;">Book a table</a>
+      </div>
+    </section>
+
+    <!-- 2. Explore Our Menu Card inside Hero offset -->
+    <section class="explore-menu-card">
+      <div class="explore-left-info">
+        <h3>Explore Our Menu</h3>
+        <p>Filter by category or search below to find your perfect cup.</p>
+        <input type="text" id="header-search-bar-mock" class="form-control" placeholder="Search coffee..." style="border-radius:50px; padding:0.4rem 1rem; font-size:0.8rem;" onkeypress="handleMockSearch(event)">
+      </div>
+      <div class="explore-bubbles-row">
+        <div class="bubble-item" onclick="location.href='menu.html'">
+          <span class="bubble-item-icon">☕</span>
+          <h5>Espresso</h5>
+          <span>2 items</span>
+        </div>
+        <div class="bubble-item" onclick="location.href='menu.html'">
+          <span class="bubble-item-icon">🥐</span>
+          <h5>Pastries</h5>
+          <span>2 items</span>
+        </div>
+        <div class="bubble-item" onclick="location.href='menu.html'">
+          <span class="bubble-item-icon">🥤</span>
+          <h5>Cold Brew</h5>
+          <span>1 item</span>
+        </div>
+        <div class="bubble-item" onclick="location.href='menu.html'">
+          <span class="bubble-item-icon">🍵</span>
+          <h5>Hot Tea</h5>
+          <span>1 item</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Favorites Row -->
+    <section class="featured-section">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+        <div>
+          <span style="color:var(--primary); font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px;">Fresh Brews</span>
+          <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin:0.2rem 0 0;">Featured Favorites</h2>
+          <p style="color:var(--gray); font-size:0.85rem; margin:0;">The most loved picks from our community this month.</p>
+        </div>
+        <a href="menu.html" style="font-size:0.85rem; color:var(--primary); font-weight:600; display:flex; align-items:center; gap:0.3rem;">View All Menu ➔</a>
+      </div>
+
+      <div class="featured-grid-row">
+        <!-- Fav Card 1 -->
+        <div class="fav-card">
+          <span class="fav-badge">⭐ 4.9</span>
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=350" alt="Signature Caramel Macchiato">
+          <div class="fav-body">
+            <h4>Signature Caramel Macchiato</h4>
+            <p>Freshly steamed milk with vanilla-flavored syrup, marked with espresso and caramelized drizzle.</p>
+            <div class="fav-footer">
+              <span style="font-weight:700; color:var(--primary); font-size:0.95rem;">$4.80</span>
+              <button onclick="quickAddToCart('66810c9c7f1a0e001f3e098d','Caramel Macchiato',4.80,'Coffee')" class="btn btn-primary" style="padding:0.3rem 0.5rem; font-size:0.8rem; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center;">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fav Card 2 -->
+        <div class="fav-card">
+          <span class="fav-badge">⭐ 4.8</span>
+          <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?q=80&w=350" alt="Blueberry Glazed Muffin">
+          <div class="fav-body">
+            <h4>Blueberry Glazed Muffin</h4>
+            <p>Warm bakery style muffin packed with fresh blueberries, complete with sugar glaze topping.</p>
+            <div class="fav-footer">
+              <span style="font-weight:700; color:var(--primary); font-size:0.95rem;">$3.90</span>
+              <button onclick="quickAddToCart('66810c9c7f1a0e001f3e098e','Blueberry Muffin',3.90,'Desserts')" class="btn btn-primary" style="padding:0.3rem 0.5rem; font-size:0.8rem; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center;">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fav Card 3 -->
+        <div class="fav-card">
+          <span class="fav-badge">⭐ 4.7</span>
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=350" alt="Vanilla Bean Cold Brew">
+          <div class="fav-body">
+            <h4>Vanilla Bean Cold Brew</h4>
+            <p>Our slow steeped cold brew infused with organic vanilla bean syrup, served over block ice.</p>
+            <div class="fav-footer">
+              <span style="font-weight:700; color:var(--primary); font-size:0.95rem;">$4.50</span>
+              <button onclick="quickAddToCart('66810c9c7f1a0e001f3e098f','Vanilla Cold Brew',4.50,'Cold Beverages')" class="btn btn-primary" style="padding:0.3rem 0.5rem; font-size:0.8rem; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center;">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fav Card 4 -->
+        <div class="fav-card">
+          <span class="fav-badge">⭐ 4.6</span>
+          <img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?q=80&w=350" alt="Avocado Sourdough Toast">
+          <div class="fav-body">
+            <h4>Avocado Sourdough Toast</h4>
+            <p>Toasted sourdough bread topped with mashed organic avocado, sea salt, and chilli flakes.</p>
+            <div class="fav-footer">
+              <span style="font-weight:700; color:var(--primary); font-size:0.95rem;">$12.00</span>
+              <button onclick="quickAddToCart('66810c9c7f1a0e001f3e0990','Avocado Toast',12.00,'Breakfast')" class="btn btn-primary" style="padding:0.3rem 0.5rem; font-size:0.8rem; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center;">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Promos Row side by side -->
+    <section class="promos-grid" style="margin-top:0; margin-bottom: 4rem;">
+      <div class="promo-banner-card promo-card-left" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=400') no-repeat center center/cover;">
+        <div>
+          <span style="background: rgba(255,255,255,0.25); padding: 0.3rem 0.6rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Mondays & Tuesdays</span>
+          <h3 style="color: var(--white); font-size: 1.6rem; margin-top: 0.8rem;">Buy 1 Get 1 Free<br>On Espresso Brews</h3>
+        </div>
+        <a href="menu.html" class="btn" style="background: var(--white); color: var(--primary); width: fit-content; margin-top: 1rem; border-radius: 50px; font-size:0.8rem;">Order now</a>
+      </div>
+      
+      <div class="promo-banner-card promo-card-right" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=400') no-repeat center center/cover;">
+        <div>
+          <span style="background: rgba(255,255,255,0.25); padding: 0.3rem 0.6rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Special Combo</span>
+          <h3 style="color: var(--white); font-size: 1.6rem; margin-top: 0.8rem;">Coffee & Donut Combo<br>only $6.99</h3>
+        </div>
+        <a href="menu.html" class="btn" style="background: var(--white); color: #264653; width: fit-content; margin-top: 1rem; border-radius: 50px; font-size:0.8rem;">Claim Combo</a>
+      </div>
+    </section>
+
+    <!-- 5. Loyalty Card Section -->
+    <section class="loyalty-card-section">
+      <div class="loyalty-container">
+        <div class="loyalty-left">
+          <h4>Loyalty Program</h4>
+          <h2>Join the Sip Circle &<br>Earn Free Brews</h2>
+          <p>Earn points with every purchase, unlock secret menu items, get a birthday treat, and enjoy exclusive member-only seasonal blends.</p>
+          
+          <div class="loyalty-feature-list">
+            <div class="loyalty-feature-item">
+              <div class="loyalty-feature-icon">1</div>
+              <div>
+                <h5>Free Brews</h5>
+                <p>Earn 1 point per $1 spent on all coffee and pastries items.</p>
+              </div>
+            </div>
+            <div class="loyalty-feature-item">
+              <div class="loyalty-feature-icon">2</div>
+              <div>
+                <h5>Tier Up</h5>
+                <p>Unlock Gold member benefits after earning 500 reward points.</p>
+              </div>
+            </div>
+            <div class="loyalty-feature-item">
+              <div class="loyalty-feature-icon">3</div>
+              <div>
+                <h5>VIP Rewards</h5>
+                <p>Access secret menu blends and get priority table booking slots allocations.</p>
+              </div>
+            </div>
+          </div>
+          
+          <a href="register.html" class="btn btn-primary" style="background: var(--primary); padding: 0.8rem 2rem; border-radius:50px;">Create Account</a>
+        </div>
+
+        <div class="mock-visual-card" style="display:flex; flex-direction:column; gap:1.5rem; width:100%; max-width: 440px; margin:0 auto;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight: 800; font-size:1.1rem; color:var(--dark);">☕ Sip & Serve Card</span>
+            <span style="background:var(--primary); color:var(--white); font-size:0.7rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:50px;">GOLD TIER</span>
+          </div>
+          <div>
+            <span style="font-size:0.8rem; color:var(--gray); display:block; margin-bottom:0.3rem;">Points Balance:</span>
+            <div style="background: var(--gray-light); height: 8px; border-radius: 50px; overflow: hidden; margin-bottom: 0.4rem;">
+              <div style="background: var(--primary); width: 83%; height: 100%;"></div>
+            </div>
+            <span style="font-size:0.85rem; font-weight:700;">1250 / 1500 pts</span>
+          </div>
+          <div style="border-top:1px dashed #ebdcd0; padding-top:1rem; text-align:center; font-size:0.75rem; color:var(--gray); letter-spacing:2px; font-weight:700;">
+            CODE: SCAN FOR POINTS
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Testimonials Section -->
+    <section class="testimonials-section">
+      <h2 class="section-title">What Our <span>Community</span> Says</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div style="color: var(--primary); font-size: 1.1rem; margin-bottom: 1rem;">★★★★★</div>
+          <p style="color: var(--gray); font-size: 0.85rem; margin-bottom: 1.5rem; font-style: italic; line-height: 1.5;">"The sourdough avocado toast is absolute perfection, and the caramel latte customizations let me dial in exactly the sweetness level I like!"</p>
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100" alt="Marcus Holloway" style="width:35px; height:35px; border-radius:50%; object-fit:cover;">
+            <div>
+              <h4 style="font-size: 0.85rem; margin: 0; font-weight:700;">Marcus Holloway</h4>
+              <span style="font-size: 0.7rem; color: var(--gray);">Loyal Customer since 2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div style="color: var(--primary); font-size: 1.1rem; margin-bottom: 1rem;">★★★★★</div>
+          <p style="color: var(--gray); font-size: 0.85rem; margin-bottom: 1.5rem; font-style: italic; line-height: 1.5;">"Fast delivery to my office. The packaging keeps my cold brew icy and my croissant flaky. The loyalty cashback is a great perk!"</p>
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100" alt="Sitara Dhawan" style="width:35px; height:35px; border-radius:50%; object-fit:cover;">
+            <div>
+              <h4 style="font-size: 0.85rem; margin: 0; font-weight:700;">Sitara Dhawan</h4>
+              <span style="font-size: 0.7rem; color: var(--gray);">Digital Designer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div style="color: var(--primary); font-size: 1.1rem; margin-bottom: 1rem;">★★★★★</div>
+          <p style="color: var(--gray); font-size: 0.85rem; margin-bottom: 1.5rem; font-style: italic; line-height: 1.5;">"The table reservation is seamless. I booked a window view table for a business meeting and it was ready with special notes. Excellent service."</p>
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100" alt="Evan Rodriguez" style="width:35px; height:35px; border-radius:50%; object-fit:cover;">
+            <div>
+              <h4 style="font-size: 0.85rem; margin: 0; font-weight:700;">Evan Rodriguez</h4>
+              <span style="font-size: 0.7rem; color: var(--gray);">Software Engineer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Newsletter Box -->
+    <section class="newsletter-section-block">
+      <h2 style="color: var(--white); font-size: 2.2rem; font-family: var(--font-heading); margin-bottom:0.5rem;">Never Miss a Fresh Brew</h2>
+      <p style="opacity: 0.95; font-size: 0.95rem; max-width: 500px; margin: 0 auto 1.5rem;">Subscribe to our newsletters to claim secret recipes and 20% discount codes on new menu item releases.</p>
+      <div style="display:flex; gap:0.5rem; max-width: 500px; margin:0 auto;">
+        <input type="email" class="form-control" placeholder="Enter your email address..." style="border-radius: 50px; border: none; padding: 0.7rem 1.4rem;">
+        <button class="btn btn-secondary" style="background: var(--dark); color: var(--white); border-radius: 50px; padding:0 1.5rem;">Subscribe</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+  <script>
+    const handleMockSearch = (event) => {
+      if (event.key === 'Enter') {
+        const val = event.target.value;
+        window.location.href = `menu.html?search=${encodeURIComponent(val)}`;
+      }
+    };
+  </script>
+</body>
+</html>

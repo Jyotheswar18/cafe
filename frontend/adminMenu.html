@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Menu – Admin Workspace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main class="admin-wrapper">
+    <div class="admin-grid">
+      <!-- Admin Sidebar -->
+      <aside class="admin-sidebar">
+        <h3>Cafe Admin Workspace</h3>
+        <nav class="admin-menu">
+          <a href="adminDashboard.html" class="admin-link">Dashboard Overview</a>
+          <a href="adminMenu.html" class="admin-link active">Manage Menu</a>
+          <a href="adminOrders.html" class="admin-link">Manage Orders</a>
+          <a href="adminReservations.html" class="admin-link">Manage Reservations</a>
+          <a href="adminInventory.html" class="admin-link">Manage Inventory</a>
+          <a href="adminCustomers.html" class="admin-link">Manage Customers</a>
+          <a href="adminOffers.html" class="admin-link">Manage Offers</a>
+          <a href="reports.html" class="admin-link">Sales Analytics</a>
+        </nav>
+      </aside>
+
+      <!-- Main panel -->
+      <section class="admin-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(0, 0, 0, 0.05); padding-bottom: 0.8rem; margin-bottom: 1.5rem;">
+          <h3 style="margin-bottom: 0; border-left: none; padding-left: 0;">Menu Items Catalog</h3>
+          <button onclick="openAdminModal()" class="btn btn-primary">+ Add Menu Item</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Base Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-menu-table-body">
+              <tr>
+                <td colspan="5" style="text-align: center;">Fetching catalog list...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Add Menu Item Modal Form -->
+  <div id="admin-form-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeAdminModal()">&times;</span>
+      <h3 style="margin-bottom: 1.5rem; font-family: var(--font-heading);">Create New Menu Item</h3>
+      
+      <form id="admin-add-menu-form">
+        <div class="form-group">
+          <label for="menu-name">Item Name</label>
+          <input type="text" id="menu-name" class="form-control" placeholder="Espresso, Veg Pizza" required>
+        </div>
+        <div class="form-group">
+          <label for="menu-cat">Category</label>
+          <select id="menu-cat" class="form-control" required>
+            <option value="Coffee">Coffee</option>
+            <option value="Tea">Tea</option>
+            <option value="Cold Beverages">Cold Beverages</option>
+            <option value="Milkshakes">Milkshakes</option>
+            <option value="Mocktails">Mocktails</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Burger">Burger</option>
+            <option value="Sandwich">Sandwich</option>
+            <option value="Pasta">Pasta</option>
+            <option value="Fries">Fries</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Ice Cream">Ice Cream</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Combos">Combos</option>
+            <option value="Seasonal Specials">Seasonal Specials</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="menu-price">Price ($)</label>
+          <input type="number" id="menu-price" step="0.01" min="0" class="form-control" placeholder="3.50" required>
+        </div>
+        <div class="form-group">
+          <label for="menu-desc">Item Description</label>
+          <textarea id="menu-desc" class="form-control" rows="3" placeholder="Explain the ingredients or preparation process." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="menu-image">Product Image URL</label>
+          <input type="url" id="menu-image" class="form-control" placeholder="https://unsplash.com/...jpg">
+        </div>
+        <div class="form-group" style="display: flex; gap: 0.5rem; align-items: center;">
+          <input type="checkbox" id="menu-avail" checked>
+          <label for="menu-avail" style="margin-bottom: 0;">Make Item Available Immediately</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem; margin-top: 1rem;">Save Menu Item</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

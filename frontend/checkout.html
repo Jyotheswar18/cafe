@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout – Sip & Serve Café</title>
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .checkout-wrapper {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main>
+    <div class="checkout-wrapper">
+      <!-- Checkout Form -->
+      <section style="background: var(--white); padding: 2.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm);">
+        <h2 style="font-family: var(--font-heading); margin-bottom: 1.5rem;">Fulfillment & Delivery Details</h2>
+        
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="order-type">Order Type</label>
+            <select id="order-type" class="form-control" onchange="toggleOrderTypeFields(this.value)">
+              <option value="Dine-In">Dine-In (At Cafe Table)</option>
+              <option value="Takeaway">Takeaway (Self Pickup)</option>
+              <option value="Delivery">Home Delivery</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="dine-in-fields">
+            <label for="checkout-table">Table Number</label>
+            <input type="text" id="checkout-table" class="form-control" placeholder="Enter Table Number (e.g. 5, 12)">
+          </div>
+
+          <div class="form-group" id="delivery-fields" style="display: none;">
+            <label for="checkout-address">Delivery Address</label>
+            <input type="text" id="checkout-address" class="form-control" placeholder="123 Espresso Blvd, Suite 40">
+          </div>
+
+          <div class="form-group">
+            <label for="checkout-phone">Contact Phone Number</label>
+            <input type="tel" id="checkout-phone" class="form-control" placeholder="+1 (555) 000-0000" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:0.8rem; margin-top:1.5rem;">Proceed to Simulated Payment 🔒</button>
+        </form>
+      </section>
+
+      <!-- Promo coupons and totals column -->
+      <aside>
+        <!-- Coupon Apply -->
+        <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem;">
+          <h4 style="font-family: var(--font-heading); margin-bottom: 0.8rem;">Apply Coupon Code</h4>
+          <div id="coupon-alert" class="alert"></div>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="text" id="coupon-input" class="form-control" placeholder="PROMO20" style="padding: 0.5rem 0.8rem;">
+            <button onclick="handleApplyCoupon()" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Apply</button>
+          </div>
+        </div>
+
+        <!-- Loyalty Points Offset -->
+        <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem;">
+          <h4 style="font-family: var(--font-heading); margin-bottom: 0.8rem;">Redeem Loyalty Points</h4>
+          <p style="font-size: 0.85rem; color: var(--gray); margin-bottom: 0.5rem;">Your points: <strong id="user-points-balance">0</strong> pts. (10 pts = $1.00)</p>
+          <div id="points-alert" class="alert"></div>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="number" id="points-input" class="form-control" placeholder="Points count" min="0" style="padding: 0.5rem 0.8rem;">
+            <button onclick="handleApplyPoints()" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Redeem</button>
+          </div>
+        </div>
+
+        <!-- Final Summary -->
+        <div style="background: var(--white); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow-sm);">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 2px solid rgba(0, 0, 0, 0.05); padding-bottom: 0.5rem; font-family: var(--font-heading);">Checkout Summary</h3>
+          <div id="checkout-items-list" style="margin-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 1rem;">
+            <!-- Loaded dynamically by checkout.js -->
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+            <span>Subtotal</span>
+            <span id="checkout-subtotal">$0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+            <span>Tax (8%)</span>
+            <span id="checkout-tax">$0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--danger);">
+            <span>Discount Applied</span>
+            <span id="checkout-discount">-$0.00</span>
+          </div>
+          <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.05); margin: 0.8rem 0;">
+          <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700;">
+            <span>Total Bill</span>
+            <span id="checkout-total" style="color: var(--primary);">$0.00</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>
+    function toggleOrderTypeFields(type) {
+      const dineIn = document.getElementById('dine-in-fields');
+      const delivery = document.getElementById('delivery-fields');
+      if (type === 'Dine-In') {
+        dineIn.style.display = 'block';
+        delivery.style.display = 'none';
+      } else if (type === 'Delivery') {
+        dineIn.style.display = 'none';
+        delivery.style.display = 'block';
+      } else {
+        dineIn.style.display = 'none';
+        delivery.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>

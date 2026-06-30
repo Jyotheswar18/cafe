@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart – Sip & Serve Café</title>
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .cart-container {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main>
+    <div class="cart-container">
+      <!-- Items List -->
+      <section>
+        <h2 style="margin-bottom: 1.5rem; font-family: var(--font-heading);">Your Shopping Cart</h2>
+        <div id="cart-items-container">
+          <!-- Loaded by cart.js -->
+        </div>
+      </section>
+
+      <!-- Cart Summary Column -->
+      <aside id="cart-summary" style="display: none;">
+        <div style="background: var(--white); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow-sm);">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 2px solid rgba(0, 0, 0, 0.05); padding-bottom: 0.5rem; font-family: var(--font-heading);">Bill Summary</h3>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+            <span>Subtotal</span>
+            <span id="summary-subtotal" style="font-weight: 500;">$0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+            <span>CGST + SGST (8%)</span>
+            <span id="summary-tax" style="font-weight: 500;">$0.00</span>
+          </div>
+          <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.08); margin: 1rem 0;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.2rem; font-weight: 700;">
+            <span>Total Bill</span>
+            <span id="summary-total" style="color: var(--primary); font-family: var(--font-body);">$0.00</span>
+          </div>
+          <a href="checkout.html" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem 1rem;">Proceed to Checkout 🚀</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard – Sip & Serve Café</title>
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .dashboard-three-columns {
+      display: grid;
+      grid-template-columns: 240px 1fr 300px;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    /* Loyalty milestones sidebar */
+    .dashboard-badge-gold {
+      background: linear-gradient(135deg, #faedcd, #ebdcd0);
+      color: var(--dark);
+      font-size: 0.75rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid #ebdcd0;
+    }
+    
+    /* Active Order Progress box */
+    .active-order-tracker-card {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 2rem;
+      align-items: center;
+    }
+    .tracker-bar-row {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: 1.5rem 0 0.5rem;
+    }
+    .tracker-bar-line {
+      position: absolute;
+      top: 15px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gray-light);
+      z-index: 1;
+    }
+    .tracker-bar-fill {
+      position: absolute;
+      top: 15px;
+      left: 0;
+      width: 33%; /* brewing status */
+      height: 4px;
+      background: var(--primary);
+      z-index: 2;
+    }
+    .tracker-step-node {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+    .tracker-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--gray-light);
+      color: var(--gray);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.4rem;
+      font-weight: 700;
+    }
+    .tracker-step-node.active .tracker-dot {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* Favorites box list widget */
+    .mini-favorite-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .mini-favorite-row:last-child {
+      border-bottom: none;
+    }
+    .mini-favorite-row img {
+      width: 45px;
+      height: 45px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+    }
+
+    @media (max-width: 1150px) {
+      .dashboard-three-columns {
+        grid-template-columns: 220px 1fr;
+      }
+      .right-column-panel {
+        display: none;
+      }
+    }
+    @media (max-width: 768px) {
+      .dashboard-three-columns {
+        grid-template-columns: 1fr;
+      }
+      .active-order-tracker-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main class="dashboard-three-columns">
+    
+    <!-- 1. Left Sidebar Navigation -->
+    <aside class="dashboard-sidebar" style="height: fit-content; background: var(--white); border: 1px solid var(--gray-light); box-shadow: none;">
+      <div class="user-summary" style="border-bottom: 1px solid var(--gray-light); margin-bottom: 1rem; padding-bottom: 1rem;">
+        <div id="dash-user-avatar" class="user-avatar-placeholder" style="background: var(--primary);">A</div>
+        <h4 id="dash-user-name">Alex Johnson</h4>
+        <p id="dash-user-email" style="font-size: 0.8rem; color: var(--gray);">alex@sipserve.com</p>
+      </div>
+      <div class="sidebar-menu">
+        <a href="customerDashboard.html" class="sidebar-link active" style="background: var(--primary); color: var(--white);">Overview</a>
+        <a href="orderHistory.html" class="sidebar-link">My Orders</a>
+        <a href="reservation.html" class="sidebar-link">Reservations</a>
+        <a href="profile.html" class="sidebar-link">Settings</a>
+        <button onclick="logoutUser()" class="sidebar-link" style="border: none; background: none; width: 100%; text-align: left; cursor: pointer; color: var(--danger); margin-top: 1.5rem; padding-left: 1rem;">Logout</button>
+      </div>
+    </aside>
+
+    <!-- 2. Middle Panel Feed -->
+    <section>
+      <!-- Greeting and profile status -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+          <h2 style="font-family: var(--font-heading); font-size: 1.8rem;">Good morning, Alex!</h2>
+          <p style="color: var(--gray); font-size: 0.9rem;">Ready for your favorite Arabica blend today?</p>
+        </div>
+        <div class="dashboard-badge-gold">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150" alt="Profile" style="width:25px; height:25px; border-radius:50%; object-fit:cover;">
+          <span>GOLD MEMBER <br><strong style="font-size:0.7rem; color:var(--gray);">Alex Johnson</strong></span>
+        </div>
+      </div>
+
+      <!-- KPI Widgets Row -->
+      <div class="kpi-row" style="margin-bottom: 2rem;">
+        <div class="kpi-card" style="background: var(--white); border: 1px solid var(--gray-light); box-shadow: none;">
+          <span class="number" id="dash-user-points" style="color: var(--dark);">1,250</span>
+          <span class="label">Loyalty Points</span>
+        </div>
+        <div class="kpi-card" style="background: var(--white); border: 1px solid var(--gray-light); box-shadow: none;">
+          <span class="number" style="color: var(--dark);">01</span>
+          <span class="label">Active Orders</span>
+        </div>
+        <div class="kpi-card" style="background: var(--white); border: 1px solid var(--gray-light); box-shadow: none;">
+          <span class="number" style="color: var(--dark);">84</span>
+          <span class="label">Total Brews</span>
+        </div>
+      </div>
+
+      <!-- Active Order Status progress tracker card -->
+      <div class="active-order-tracker-card">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem;">
+            <span style="font-size:0.75rem; color:var(--gray); text-transform:uppercase; font-weight:600; letter-spacing:0.5px;">Active Order</span>
+            <a href="trackOrder.html" style="font-size:0.75rem; color:var(--primary); font-weight:600;">Track Live →</a>
+          </div>
+          <h4 style="font-family: var(--font-heading); margin: 0 0 0.2rem; font-size:1.15rem;">Brewing your Caramel Macchiato...</h4>
+          <p style="font-size: 0.8rem; color: var(--gray); margin-bottom: 1rem;">Estimated completion: 8 minutes</p>
+          
+          <div class="tracker-bar-row">
+            <div class="tracker-bar-line"></div>
+            <div class="tracker-bar-fill"></div>
+            <div class="tracker-step-node active">
+              <div class="tracker-dot">✓</div>
+              <span style="font-size: 0.65rem; color: var(--gray); font-weight:500;">Ordered</span>
+            </div>
+            <div class="tracker-step-node active">
+              <div class="tracker-dot">✓</div>
+              <span style="font-size: 0.65rem; color: var(--gray); font-weight:500;">Brewing</span>
+            </div>
+            <div class="tracker-step-node">
+              <div class="tracker-dot">3</div>
+              <span style="font-size: 0.65rem; color: var(--gray); font-weight:500;">Quality Check</span>
+            </div>
+            <div class="tracker-step-node">
+              <div class="tracker-dot">4</div>
+              <span style="font-size: 0.65rem; color: var(--gray); font-weight:500;">Ready</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=300" alt="Caramel Macchiato" style="width:100%; height:90px; object-fit:cover; border-radius:var(--radius-sm); border:1px solid var(--gray-light);">
+        </div>
+      </div>
+
+      <!-- Historical lists -->
+      <div class="dashboard-card" style="margin-bottom: 2rem; border:1px solid var(--gray-light); box-shadow:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.2rem;">
+          <h3 style="border-left:none; padding-left:0; margin-bottom:0; font-size:1.2rem;">Order History</h3>
+          <a href="orderHistory.html" style="font-size:0.85rem; color:var(--primary); font-weight:600;">View All</a>
+        </div>
+        <div id="dashboard-orders-preview-list">
+          <div class="list-item" style="padding: 0.8rem 0;">
+            <div>
+              <p style="font-weight: 600; font-size:0.9rem;">Order #SP-8492</p>
+              <p style="font-size:0.75rem; color:var(--gray);">Oct 24, 2023 • 2 Items</p>
+            </div>
+            <div style="text-align: right; display:flex; flex-direction:column; gap:0.2rem; align-items:flex-end;">
+              <span class="status-badge status-completed" style="font-size:0.7rem; padding:0.2rem 0.5rem;">Completed</span>
+              <p style="font-weight: 700; font-size:0.9rem;">$14.50</p>
+            </div>
+          </div>
+          <div class="list-item" style="padding: 0.8rem 0;">
+            <div>
+              <p style="font-weight: 600; font-size:0.9rem;">Order #SP-8311</p>
+              <p style="font-size:0.75rem; color:var(--gray);">Oct 21, 2023 • 1 Item</p>
+            </div>
+            <div style="text-align: right; display:flex; flex-direction:column; gap:0.2rem; align-items:flex-end;">
+              <span class="status-badge status-completed" style="font-size:0.7rem; padding:0.2rem 0.5rem;">Completed</span>
+              <p style="font-weight: 700; font-size:0.9rem;">$5.25</p>
+            </div>
+          </div>
+          <div class="list-item" style="padding: 0.8rem 0;">
+            <div>
+              <p style="font-weight: 600; font-size:0.9rem;">Order #SP-8290</p>
+              <p style="font-size:0.75rem; color:var(--gray);">Oct 18, 2023 • 3 Items</p>
+            </div>
+            <div style="text-align: right; display:flex; flex-direction:column; gap:0.2rem; align-items:flex-end;">
+              <span class="status-badge status-completed" style="font-size:0.7rem; padding:0.2rem 0.5rem;">Completed</span>
+              <p style="font-weight: 700; font-size:0.9rem;">$22.10</p>
+            </div>
+          </div>
+          <div class="list-item" style="padding: 0.8rem 0;">
+            <div>
+              <p style="font-weight: 600; font-size:0.9rem;">Order #SP-8104</p>
+              <p style="font-size:0.75rem; color:var(--gray);">Oct 12, 2023 • 1 Item</p>
+            </div>
+            <div style="text-align: right; display:flex; flex-direction:column; gap:0.2rem; align-items:flex-end;">
+              <span class="status-badge status-completed" style="font-size:0.7rem; padding:0.2rem 0.5rem;">Completed</span>
+              <p style="font-weight: 700; font-size:0.9rem;">$4.50</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reservations Preview -->
+      <div class="dashboard-card" style="border:1px solid var(--gray-light); box-shadow:none;">
+        <h3 style="border-left:none; padding-left:0; margin-bottom: 1.2rem; font-size:1.2rem;">Upcoming Reservations</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center;">
+          <div style="background: #fdfaf7; padding: 1.2rem; border-radius: var(--radius); border: 1px solid #ebdcd0;">
+            <p style="font-weight: 700; font-size: 0.95rem; color: var(--primary);">Window View Table</p>
+            <p style="font-size: 0.8rem; color: var(--gray); margin: 0.2rem 0 0.8rem;">Saturday, 10:30 AM • 2 People</p>
+            <div style="display: flex; gap: 0.5rem;">
+              <a href="reservation.html" class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.75rem; border-color:var(--gray); color:var(--gray);">Reschedule</a>
+              <button class="btn" style="background: none; border: none; color: var(--danger); font-size: 0.75rem; font-weight:600;">Cancel</button>
+            </div>
+          </div>
+          
+          <a href="reservation.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed #ebdcd0; border-radius: var(--radius); padding: 1.5rem; height: 100%; transition: var(--transition);">
+            <span style="font-size: 1.8rem; color: var(--primary);">+</span>
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--primary);">Book a Table</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Right Sidebar widgets panel -->
+    <aside class="right-column-panel">
+      <!-- Loyalty Progress Milestone -->
+      <div class="dashboard-card" style="margin-bottom: 1.5rem; padding: 1.5rem; border:1px solid var(--gray-light); box-shadow:none;">
+        <h4 style="font-family: var(--font-heading); margin-bottom: 0.5rem; font-size:1.05rem; display: flex; align-items: center; gap: 0.4rem;">⭐ Loyalty Rewards</h4>
+        <span style="font-size: 0.75rem; color: var(--gray); font-weight:500;">Next Reward:</span>
+        <h4 style="margin: 0.2rem 0 0.5rem; font-size: 0.95rem;">Free Pastry or Coffee</h4>
+        
+        <div style="background: var(--gray-light); height: 8px; border-radius: 50px; overflow: hidden; margin: 0.8rem 0 0.4rem;">
+          <div style="background: var(--primary); width: 83%; height: 100%;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--gray); margin-bottom: 1rem;">
+          <span>1250 / 1500 points</span>
+        </div>
+        <p style="font-size:0.8rem; color:var(--gray); margin-bottom:1rem; line-height:1.4;">You're only <strong>250 points</strong> away from your next reward! Keep brewing.</p>
+        <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.5rem; font-size: 0.8rem; background: var(--primary);">Redeem Points</button>
+      </div>
+
+      <!-- Favorites lists -->
+      <div class="dashboard-card" style="margin-bottom: 1.5rem; padding: 1.5rem; border:1px solid var(--gray-light); box-shadow:none;">
+        <h4 style="font-family: var(--font-heading); margin-bottom: 1rem; font-size:1.05rem;">Your Favorites</h4>
+        <div class="mini-favorite-row">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=150" alt="Iced Vanilla Latte">
+            <div>
+              <p style="font-weight: 600; font-size:0.8rem; line-height: 1.2;">Iced Vanilla Latte</p>
+              <span style="color: var(--primary); font-size: 0.8rem; font-weight:700;">$5.45</span>
+            </div>
+          </div>
+          <button onclick="quickAddToCart('66810c9c7f1a0e001f3e098a','Iced Vanilla Latte',5.45,'Coffee')" class="btn btn-secondary" style="padding: 0.2rem 0.4rem; font-size: 0.75rem; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center;">+</button>
+        </div>
+        <div class="mini-favorite-row">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <img src="https://images.unsplash.com/photo-1510707577719-0d15830055ba?q=80&w=150" alt="Double Espresso">
+            <div>
+              <p style="font-weight: 600; font-size:0.8rem; line-height: 1.2;">Double Espresso</p>
+              <span style="color: var(--primary); font-size: 0.8rem; font-weight:700;">$3.20</span>
+            </div>
+          </div>
+          <button onclick="quickAddToCart('66810c9c7f1a0e001f3e098b','Double Espresso',3.20,'Coffee')" class="btn btn-secondary" style="padding: 0.2rem 0.4rem; font-size: 0.75rem; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center;">+</button>
+        </div>
+        <div class="mini-favorite-row">
+          <div style="display:flex; align-items:center; gap:0.6rem;">
+            <img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?q=80&w=150" alt="Avocado Toast">
+            <div>
+              <p style="font-weight: 600; font-size:0.8rem; line-height: 1.2;">Avocado Toast</p>
+              <span style="color: var(--primary); font-size: 0.8rem; font-weight:700;">$12.00</span>
+            </div>
+          </div>
+          <button onclick="quickAddToCart('66810c9c7f1a0e001f3e098c','Avocado Toast',12.00,'Breakfast')" class="btn btn-secondary" style="padding: 0.2rem 0.4rem; font-size: 0.75rem; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center;">+</button>
+        </div>
+        
+        <a href="menu.html" style="display:block; text-align:center; font-size:0.8rem; color:var(--primary); font-weight:600; margin-top:1rem;">See Full Menu</a>
+      </div>
+
+      <!-- Notifications -->
+      <div class="dashboard-card" style="padding: 1.5rem; border:1px solid var(--gray-light); box-shadow:none;">
+        <h4 style="font-family: var(--font-heading); margin-bottom: 1rem; font-size:1.05rem;">Notifications</h4>
+        <div style="display:flex; flex-direction:column; gap:0.8rem;">
+          <div style="font-size: 0.8rem; border-bottom: 1px solid var(--gray-light); padding-bottom: 0.5rem;">
+            <p style="margin-bottom:0.1rem;">Your order <strong>SP-8492</strong> is ready for pickup!</p>
+            <span style="color: var(--gray); font-size: 0.7rem;">2 mins ago</span>
+          </div>
+          <div style="font-size: 0.8rem; border-bottom: 1px solid var(--gray-light); padding-bottom: 0.5rem;">
+            <p style="margin-bottom:0.1rem;">Happy Birthday! Here's a 20% discount coupon.</p>
+            <span style="color: var(--gray); font-size: 0.7rem;">5 hours ago</span>
+          </div>
+          <div style="font-size: 0.8rem; border-bottom: 1px solid var(--gray-light); padding-bottom: 0.5rem;">
+            <p style="margin-bottom:0.1rem;">Table Reservation confirmed for Saturday morning.</p>
+            <span style="color: var(--gray); font-size: 0.7rem;">1 day ago</span>
+          </div>
+          <div style="font-size: 0.8rem; padding-bottom: 0.2rem;">
+            <p style="margin-bottom:0.1rem;">Check out our new Seasonal Pumpkin Brew.</p>
+            <span style="color: var(--gray); font-size: 0.7rem;">2 days ago</span>
+          </div>
+        </div>
+        <a href="#" style="display:block; text-align:center; font-size:0.8rem; color:var(--gray); margin-top:0.8rem;">Clear all notifications</a>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

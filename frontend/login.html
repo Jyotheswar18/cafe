@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In – Sip & Serve Café</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <main class="auth-split-container">
+    <!-- Left Banner Half -->
+    <section class="auth-split-banner">
+      <div class="logo">
+        <a href="index.html" style="color: var(--white); font-weight:800; font-size:1.4rem;">☕ Sip & Serve</a>
+      </div>
+      
+      <div class="auth-banner-title-block">
+        <div class="auth-banner-logo-circle">
+          <span style="font-size: 2.2rem; color: var(--primary);">☕</span>
+        </div>
+        <h2>The Perfect Brew<br>Awaits Your Arrival.</h2>
+        <p>Join our community of coffee enthusiasts. Experience ethically sourced beans and artisanal pastries delivered to your table or door.</p>
+        <div class="auth-banner-pills">
+          <span class="auth-pill">🏆 Award Winning Baristas</span>
+          <span class="auth-pill">🌱 Premium Arabica Beans</span>
+        </div>
+      </div>
+
+      <div style="font-size: 0.8rem; opacity: 0.7; font-style: italic; text-align: center; width: 100%;">
+        "Life begins after coffee."
+      </div>
+    </section>
+
+    <!-- Right Form Half -->
+    <section class="auth-split-form-panel">
+      <!-- Back to Home link top-right -->
+      <a href="index.html" style="position: absolute; top: 2rem; right: 2rem; font-size: 0.85rem; color: var(--gray); font-weight: 600; display: flex; align-items: center; gap: 0.3rem;">← Back to Home</a>
+      
+      <div class="auth-card-body">
+        <div class="auth-logo-header">
+          <h3>☕ Sip & <span>Serve</span></h3>
+        </div>
+
+        <div class="auth-form-title">
+          <h4>Welcome to the Café</h4>
+          <p>Please enter your details to continue your journey.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tab-buttons">
+          <button class="auth-tab active" onclick="location.href='login.html'">Sign In</button>
+          <button class="auth-tab" onclick="location.href='register.html'">Create Account</button>
+        </div>
+
+        <!-- Google button -->
+        <button class="google-auth-btn">
+          <img src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="Google logo" style="width: 16px; height: 16px;">
+          Continue with Google
+        </button>
+
+        <div class="divider-text">OR CONTINUE WITH EMAIL</div>
+
+        <div id="auth-error" class="alert alert-danger"></div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="input-with-icon">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="login-email" class="form-control" placeholder="barista@sipserve.com" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+              <label for="login-password" style="margin-bottom: 0;">Password</label>
+              <a href="#" style="font-size: 0.75rem; color: var(--primary); font-weight: 700;">Forgot password?</a>
+            </div>
+            <div class="input-with-icon">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--gray);">
+              <input type="checkbox" id="login-remember"> Remember me for 30 days
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="login-role">Portal Role</label>
+            <select id="login-role" class="form-control">
+              <option value="Customer">Customer</option>
+              <option value="Admin">Administrator</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem; margin-top: 1rem; border-radius: 50px; font-weight:700;">Sign In</button>
+        </form>
+
+        <p style="margin-top: 1.5rem; font-size: 0.85rem; text-align: center; color: var(--gray);">Don't have an account? <a href="register.html" style="color: var(--primary); font-weight: 700;">Sign up for free</a></p>
+      </div>
+
+      <div style="position: absolute; bottom: 2rem; right: 2rem; font-size: 0.75rem; color: var(--gray);">
+        © 2026 Sip & Serve Café. All rights reserved.
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

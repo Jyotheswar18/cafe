@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Table – Sip & Serve Café</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main class="dashboard-wrapper">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+      <!-- Table booking form -->
+      <section style="background: var(--white); padding: 2.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm);">
+        <h2 style="font-family: var(--font-heading); margin-bottom: 0.5rem; text-align: left;">Reserve a Table</h2>
+        <p style="color: var(--gray); margin-bottom: 1.5rem; text-align: left;">Book your coffee meetings, events, or dinner tables in advance.</p>
+
+        <div id="reservation-alert" class="alert"></div>
+
+        <form id="reservation-form">
+          <div class="form-group">
+            <label for="res-date">Date of Booking</label>
+            <input type="date" id="res-date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="res-time">Choose Time Slot</label>
+            <select id="res-time" class="form-control" required>
+              <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+              <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</option>
+              <option value="01:00 PM - 03:00 PM">01:00 PM - 03:00 PM</option>
+              <option value="03:00 PM - 05:00 PM">03:00 PM - 05:00 PM</option>
+              <option value="05:00 PM - 07:00 PM">05:00 PM - 07:00 PM</option>
+              <option value="07:00 PM - 09:00 PM">07:00 PM - 09:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="res-guests">Number of Guests</label>
+            <input type="number" id="res-guests" class="form-control" placeholder="e.g. 2, 4" min="1" max="15" required>
+          </div>
+          <div class="form-group">
+            <label for="res-requests">Special Requests / Notes</label>
+            <textarea id="res-requests" class="form-control" rows="3" placeholder="High chair, window side table, birthday celebration decorations etc."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem;">Confirm Booking</button>
+        </form>
+      </section>
+
+      <!-- Reservations historical log -->
+      <section class="dashboard-card">
+        <h3>My Table Bookings</h3>
+        <div id="reservations-history-container" style="margin-top: 1.5rem;">
+          <p style="text-align: center; color: var(--gray); padding: 2rem 0;">Fetching table bookings history...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/reservation.js"></script>
+</body>
+</html>

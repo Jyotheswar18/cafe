@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Selection – Sip & Serve Café</title>
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .selection-grid-wrapper {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 260px 1fr 340px;
+      gap: 2rem;
+    }
+    
+    /* Category List Buttons */
+    .filter-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border: none;
+      background: none;
+      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+    .filter-btn span {
+      background: rgba(0, 0, 0, 0.05);
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+    }
+    .filter-btn.active span {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Perks card */
+    .perks-card {
+      background: #faf2eb;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      margin-top: 2rem;
+      border: 1px solid #f3e3d3;
+    }
+    .perks-card h4 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .perks-card p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 1.2rem;
+    }
+
+    /* Product Grid Card overrides */
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--gray-light);
+      position: relative;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(193, 106, 27, 0.06);
+    }
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--white);
+      color: var(--dark);
+      padding: 0.2rem 0.5rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .product-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .product-card-body {
+      padding: 1.2rem;
+    }
+    .product-card-body h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+    .product-card-body p {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+    .card-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    /* Mini Cart overrides */
+    .mini-cart-panel {
+      background: var(--white);
+      padding: 1.8rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-light);
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+    .mini-cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--gray-light);
+      padding-bottom: 0.8rem;
+    }
+    .mini-cart-items-list {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 1.5rem;
+    }
+    
+    @media (max-width: 1100px) {
+      .selection-grid-wrapper {
+        grid-template-columns: 240px 1fr;
+      }
+      .mini-cart-panel {
+        display: none;
+      }
+    }
+    @media (max-width: 768px) {
+      .selection-grid-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main>
+    <div class="selection-grid-wrapper">
+      
+      <!-- 1. Categories Sidebar -->
+      <aside>
+        <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--gray-light);">
+          <h4 style="margin-bottom: 1.2rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: var(--gray);">Menu Categories</h4>
+          <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+            <button class="filter-btn active" onclick="filterByCategory('All')">☕ All Items</button>
+            <button class="filter-btn" onclick="filterByCategory('Coffee')">Espresso</button>
+            <button class="filter-btn" onclick="filterByCategory('Tea')">Hot Tea</button>
+            <button class="filter-btn" onclick="filterByCategory('Cold Beverages')">Cold Brew</button>
+            <button class="filter-btn" onclick="filterByCategory('Pizza')">Stone Pizza</button>
+            <button class="filter-btn" onclick="filterByCategory('Burger')">Burgers</button>
+            <button class="filter-btn" onclick="filterByCategory('Sandwich')">Sandwiches</button>
+            <button class="filter-btn" onclick="filterByCategory('Desserts')">Pastries</button>
+          </div>
+        </div>
+
+        <div class="perks-card">
+          <h4>⭐ Loyalty Perks</h4>
+          <p>You're only 3 orders away from a free drink! Order now to earn points.</p>
+          <a href="rewards.html" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; background: var(--primary);">View Loyalty Card</a>
+        </div>
+      </aside>
+
+      <!-- 2. Product Catalog Middle -->
+      <section>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.2rem;">Our Selection</h2>
+            <p style="color: var(--gray); font-size: 0.9rem;">Hand-crafted beverages and fresh-baked treats.</p>
+          </div>
+          <input type="text" id="menu-search" class="form-control" placeholder="Search your favorite brew..." style="max-width: 300px; border-radius: 50px; padding: 0.5rem 1.2rem;">
+        </div>
+
+        <div id="menu-grid" class="favorites-grid" style="grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem;">
+          <!-- Loaded dynamically by menu.js -->
+        </div>
+      </section>
+
+      <!-- 3. Your Order Mini-Cart Right -->
+      <aside>
+        <div class="mini-cart-panel">
+          <div class="mini-cart-header">
+            <h4 style="margin: 0; font-family: var(--font-heading); display: flex; align-items: center; gap: 0.5rem;">💼 Your Order</h4>
+            <span id="mini-cart-count-badge" style="background: var(--gray-light); padding: 0.2rem 0.6rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">0 items</span>
+          </div>
+
+          <div id="cart-items-container" class="mini-cart-items-list">
+            <!-- Loaded dynamically by cart.js -->
+          </div>
+
+          <div id="cart-summary" style="border-top: 1px solid var(--gray-light); padding-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.5rem;">
+              <span>Subtotal</span>
+              <span id="summary-subtotal" style="font-weight: 600;">$0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.5rem;">
+              <span>Est. Tax (8%)</span>
+              <span id="summary-tax" style="font-weight: 600;">$0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; margin: 1rem 0;">
+              <span>Total</span>
+              <span id="summary-total" style="color: var(--primary);">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem 1rem;">Checkout Now &gt;</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Link mini-cart counts badge
+    document.addEventListener('DOMContentLoaded', () => {
+      const updateMiniCartCount = () => {
+        const cart = getCart();
+        const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const countBadge = document.getElementById('mini-cart-count-badge');
+        if (countBadge) {
+          countBadge.innerText = `${totalQty} items`;
+        }
+      };
+      updateMiniCartCount();
+
+      // Hook callback on cart modifications
+      const originalSaveCart = saveCart;
+      saveCart = (cart) => {
+        originalSaveCart(cart);
+        updateMiniCartCount();
+      };
+    });
+  </script>
+</body>
+</html>

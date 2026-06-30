@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order History – Sip & Serve Café</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header id="main-header"></header>
+
+  <main class="dashboard-wrapper">
+    <div class="dashboard-grid">
+      <!-- Sidebar navigation -->
+      <aside class="dashboard-sidebar">
+        <div class="user-summary">
+          <div id="dash-user-avatar" class="user-avatar-placeholder">U</div>
+          <h4 id="dash-user-name">Loading...</h4>
+          <p id="dash-user-email" style="font-size: 0.85rem; color: var(--gray);">...</p>
+        </div>
+        <div class="sidebar-menu">
+          <a href="customerDashboard.html" class="sidebar-link">Dashboard Home</a>
+          <a href="orderHistory.html" class="sidebar-link active">Order History</a>
+          <a href="reservation.html" class="sidebar-link">My Bookings</a>
+          <a href="rewards.html" class="sidebar-link">Loyalty Points</a>
+          <a href="profile.html" class="sidebar-link">Profile Details</a>
+          <a href="notifications.html" class="sidebar-link">Notification Center</a>
+        </div>
+      </aside>
+
+      <!-- History details list -->
+      <section class="dashboard-card">
+        <h3>My Order History</h3>
+        <div id="orders-history-container" style="margin-top: 1.5rem;">
+          <p style="text-align: center; color: var(--gray); padding: 2rem 0;">Fetching orders history...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

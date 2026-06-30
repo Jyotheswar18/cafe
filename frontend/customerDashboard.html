@@ -158,12 +158,12 @@
       <!-- Greeting and profile status -->
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <div>
-          <h2 style="font-family: var(--font-heading); font-size: 1.8rem;">Good morning, Alex!</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 1.8rem;">Good morning, <span id="dash-greeting-name">Alex</span>!</h2>
           <p style="color: var(--gray); font-size: 0.9rem;">Ready for your favorite Arabica blend today?</p>
         </div>
         <div class="dashboard-badge-gold">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150" alt="Profile" style="width:25px; height:25px; border-radius:50%; object-fit:cover;">
-          <span>GOLD MEMBER <br><strong style="font-size:0.7rem; color:var(--gray);">Alex Johnson</strong></span>
+          <div id="dash-badge-avatar" style="width:25px; height:25px; border-radius:50%; background:var(--primary); color:var(--white); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.7rem;">A</div>
+          <span>GOLD MEMBER <br><strong id="dash-badge-name" style="font-size:0.7rem; color:var(--gray);">Alex Johnson</strong></span>
         </div>
       </div>
 

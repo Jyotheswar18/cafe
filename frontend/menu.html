@@ -266,13 +266,6 @@
         }
       };
       updateMiniCartCount();
-
-      // Hook callback on cart modifications hisi
-      const originalSaveCart = saveCart;
-      saveCart = (cart) => {
-        originalSaveCart(cart);
-        updateMiniCartCount();
-      };
     });
   </script>
 </body>

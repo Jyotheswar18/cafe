@@ -24,6 +24,21 @@ const loadCustomerProfileData = async () => {
       if (pointsEl) pointsEl.innerText = user.loyaltyPoints || 0;
       if (avatarEl) avatarEl.innerText = user.name.charAt(0).toUpperCase();
 
+      // Dynamically update greeting, member badge avatar, and badge name if present on page
+      const greetingNameEl = document.getElementById('dash-greeting-name');
+      if (greetingNameEl) {
+        const firstName = user.name.trim().split(/\s+/)[0];
+        greetingNameEl.innerText = firstName;
+      }
+      const badgeNameEl = document.getElementById('dash-badge-name');
+      if (badgeNameEl) {
+        badgeNameEl.innerText = user.name;
+      }
+      const badgeAvatarEl = document.getElementById('dash-badge-avatar');
+      if (badgeAvatarEl) {
+        badgeAvatarEl.innerText = user.name.charAt(0).toUpperCase();
+      }
+
       // Pre-fill edit forms
       const editName = document.getElementById('profile-name');
       const editPhone = document.getElementById('profile-phone');

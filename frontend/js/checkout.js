@@ -5,7 +5,7 @@ let appliedDiscount = 0;
 let pointsToRedeem = 0;
 
 const loadCheckoutSummary = () => {
-  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const cart = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
   const itemsContainer = document.getElementById('checkout-items-list');
   if (!itemsContainer) return;
 

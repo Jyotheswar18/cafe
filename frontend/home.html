@@ -274,13 +274,32 @@
       text-align: center;
     }
     
+    /* Promos Row */
+    .promos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 2rem;
+    }
+    .promo-banner-card {
+      border-radius: var(--radius);
+      padding: 3.5rem 2.5rem;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--white);
+    }
+    
     @media (max-width: 1024px) {
       .featured-grid-row {
         grid-template-columns: 1fr 1fr;
       }
     }
     @media (max-width: 900px) {
-      .explore-menu-card, .loyalty-container {
+      .explore-menu-card, .loyalty-container, .promos-grid {
         grid-template-columns: 1fr;
       }
       .mock-hero-banner h1 {

@@ -1,7 +1,7 @@
 // cart.js - Handles cart storage in localStorage, item calculations, and quantities
-const getCart = () => JSON.parse(localStorage.getItem('cart') || '[]');
+const getCart = () => JSON.parse(localStorage.getItem(getCartKey()) || '[]');
 const saveCart = (cart) => {
-  localStorage.setItem('cart', JSON.stringify(cart));
+  localStorage.setItem(getCartKey(), JSON.stringify(cart));
   updateCartBadge();
 };
 
@@ -45,12 +45,11 @@ const renderCartItems = () => {
           <p style="margin: 0.1rem 0; font-size: 0.75rem; color: var(--gray);">Standard • ${item.size}</p>
           <span style="font-weight: 700; color: var(--primary); font-size: 0.85rem;">$${(item.unitPrice * item.quantity).toFixed(2)}</span>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.4rem; background: var(--gray-light); padding: 0.2rem 0.4rem; border-radius: 50px; font-size:0.75rem;">
-          <button onclick="updateQty(${index}, -1)" style="border: none; background: none; cursor: pointer; padding: 0 0.1rem; font-weight:700;">-</button>
+        <div style="display: flex; align-items: center; gap: 0.6rem; border: 1px solid var(--gray-light); padding: 0.2rem 0.5rem; border-radius: 50px; font-size:0.75rem; background: var(--white);">
+          <button onclick="updateQty(${index}, -1)" style="border: none; background: none; cursor: pointer; padding: 0 0.2rem; font-weight:700; color: var(--gray);">-</button>
           <span style="font-weight: 700; min-width: 12px; text-align: center;">${item.quantity}</span>
-          <button onclick="updateQty(${index}, 1)" style="border: none; background: none; cursor: pointer; padding: 0 0.1rem; font-weight:700;">+</button>
+          <button onclick="updateQty(${index}, 1)" style="border: none; background: none; cursor: pointer; padding: 0 0.2rem; font-weight:700; color: var(--gray);">+</button>
         </div>
-        <button onclick="removeItem(${index})" style="border: none; background: none; color: var(--danger); font-size: 1rem; cursor: pointer; padding: 0 0.2rem;">×</button>
       </div>
     `;
   }).join('');
@@ -60,7 +59,12 @@ const renderCartItems = () => {
 
 const updateQty = (index, delta) => {
   const cart = getCart();
-  cart[index].quantity = Math.max(1, cart[index].quantity + delta);
+  const newQty = cart[index].quantity + delta;
+  if (newQty <= 0) {
+    cart.splice(index, 1);
+  } else {
+    cart[index].quantity = newQty;
+  }
   saveCart(cart);
   renderCartItems();
 };

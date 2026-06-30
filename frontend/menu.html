@@ -41,14 +41,21 @@
       background-color: var(--primary);
       color: var(--white);
     }
-    .filter-btn span {
+    .filter-btn .badge {
       background: rgba(0, 0, 0, 0.05);
       padding: 0.2rem 0.6rem;
       border-radius: 50px;
       font-size: 0.8rem;
     }
-    .filter-btn.active span {
-      background: rgba(255, 255, 255, 0.2);
+    .filter-btn.active .badge {
+      background: var(--white);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    #mini-cart-count-badge {
+      background: #fdf0e6 !important;
+      color: var(--primary) !important;
+      font-weight: 700;
     }
     
     /* Perks card */
@@ -176,14 +183,11 @@
         <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--gray-light);">
           <h4 style="margin-bottom: 1.2rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: var(--gray);">Menu Categories</h4>
           <div style="display: flex; flex-direction: column; gap: 0.4rem;">
-            <button class="filter-btn active" onclick="filterByCategory('All')">☕ All Items</button>
-            <button class="filter-btn" onclick="filterByCategory('Coffee')">Espresso</button>
-            <button class="filter-btn" onclick="filterByCategory('Tea')">Hot Tea</button>
-            <button class="filter-btn" onclick="filterByCategory('Cold Beverages')">Cold Brew</button>
-            <button class="filter-btn" onclick="filterByCategory('Pizza')">Stone Pizza</button>
-            <button class="filter-btn" onclick="filterByCategory('Burger')">Burgers</button>
-            <button class="filter-btn" onclick="filterByCategory('Sandwich')">Sandwiches</button>
-            <button class="filter-btn" onclick="filterByCategory('Desserts')">Pastries</button>
+            <button class="filter-btn active" onclick="filterByCategory('All', event)"><span>☕ All Items</span> <span class="badge">6</span></button>
+            <button class="filter-btn" onclick="filterByCategory('Coffee', event)"><span>☕ Espresso</span> <span class="badge">2</span></button>
+            <button class="filter-btn" onclick="filterByCategory('Cold Beverages', event)"><span>🥤 Cold Brew</span> <span class="badge">1</span></button>
+            <button class="filter-btn" onclick="filterByCategory('Tea', event)"><span>🍵 Tea</span> <span class="badge">1</span></button>
+            <button class="filter-btn" onclick="filterByCategory('Desserts', event)"><span>🥐 Pastries</span> <span class="badge">2</span></button>
           </div>
         </div>
 
@@ -204,7 +208,7 @@
           <input type="text" id="menu-search" class="form-control" placeholder="Search your favorite brew..." style="max-width: 300px; border-radius: 50px; padding: 0.5rem 1.2rem;">
         </div>
 
-        <div id="menu-grid" class="favorites-grid" style="grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem;">
+        <div id="menu-grid" class="favorites-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem;">
           <!-- Loaded dynamically by menu.js -->
         </div>
       </section>
@@ -234,7 +238,10 @@
               <span>Total</span>
               <span id="summary-total" style="color: var(--primary);">$0.00</span>
             </div>
-            <a href="checkout.html" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem 1rem;">Checkout Now &gt;</a>
+            <a href="checkout.html" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem 1rem; margin-bottom: 0.8rem;">Checkout Now &gt;</a>
+            <div style="text-align: center; color: var(--gray); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; justify-content: center; gap: 0.3rem;">
+              <span style="color: var(--success);">✓</span> Secure Checkout
+            </div>
           </div>
         </div>
       </aside>

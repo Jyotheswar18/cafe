@@ -1,0 +1,11 @@
+{
+  "name": "sip-serve-frontend",
+  "version": "1.0.0",
+  "description": "Frontend static file server for Sip & Serve Café",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC"
+}

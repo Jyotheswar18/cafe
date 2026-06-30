@@ -41,68 +41,58 @@ const seedData = async () => {
     console.log('Seeding Menu items...');
     const items = [
       {
-        name: 'Classic Espresso',
-        description: 'Rich, intense, and full-bodied espresso shot brewed from premium dark roast beans.',
+        _id: '66810c9c7f1a0e001f3e098c',
+        name: 'Vanilla Bean Latte',
+        description: 'Smooth espresso blended with organic vanilla syrup and steamed milk.',
         category: 'Coffee',
-        price: 3.50,
-        imageUrl: 'https://images.unsplash.com/photo-1510707577719-0d15830055ba?q=80&w=400',
+        price: 5.50,
+        imageUrl: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=400',
         isAvailable: true
       },
       {
-        name: 'Caramel Macchiato',
-        description: 'Freshly steamed milk with vanilla-flavored syrup, marked with espresso and drizzled with caramel.',
-        category: 'Coffee',
-        price: 4.80,
-        imageUrl: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=400',
+        _id: '66810c9c7f1a0e001f3e098d',
+        name: 'Nitro Cold Brew',
+        description: 'Our signature cold brew infused with nitrogen for a velvety texture.',
+        category: 'Cold Beverages',
+        price: 4.95,
+        imageUrl: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=400',
         isAvailable: true
       },
       {
-        name: 'Masala Chai Latte',
-        description: 'Black tea infused with cardamom, cinnamon, cloves, ginger, and steamed milk.',
+        _id: '66810c9c7f1a0e001f3e098e',
+        name: 'Salted Caramel Croissant',
+        description: 'Flaky, buttery pastry filled with salted caramel drizzle.',
+        category: 'Desserts',
+        price: 4.25,
+        imageUrl: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400',
+        isAvailable: true
+      },
+      {
+        _id: '66810c9c7f1a0e001f3e098f',
+        name: 'Matcha Green Tea Latte',
+        description: 'Ceremonial grade matcha whisked with warm milk.',
         category: 'Tea',
-        price: 3.90,
-        imageUrl: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=400',
-        isAvailable: true
-      },
-      {
-        name: 'Iced Matcha Latte',
-        description: 'Pure Japanese Uji matcha green tea whisked with cold milk and ice.',
-        category: 'Tea',
-        price: 4.50,
+        price: 5.75,
         imageUrl: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=400',
         isAvailable: true
       },
       {
-        name: 'Classic Margherita Pizza',
-        description: 'Stone-baked thin crust pizza topped with fresh tomato sauce, mozzarella, and fresh basil leaves.',
-        category: 'Pizza',
-        price: 12.00,
-        imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=400',
+        _id: '66810c9c7f1a0e001f3e0990',
+        name: 'Ethiopian Single Origin',
+        description: 'Pour-over with notes of jasmine, peach, and bergamot.',
+        category: 'Coffee',
+        price: 6.00,
+        imageUrl: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400',
         isAvailable: true
       },
       {
-        name: 'Double Cheese Cheeseburger',
-        description: 'Juicy grilled beef patty with two slices of cheddar, pickles, onions, and house burger sauce.',
-        category: 'Burger',
-        price: 9.50,
-        imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=400',
-        isAvailable: true
-      },
-      {
-        name: 'Club Sandwich',
-        description: 'Triple-decker toasted bread with grilled chicken breast, smoked bacon, egg, lettuce, and mayonnaise.',
-        category: 'Sandwich',
-        price: 7.90,
-        imageUrl: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=400',
-        isAvailable: true
-      },
-      {
-        name: 'Fudge Chocolate Brownie',
-        description: 'Warm, gooey chocolate brownie loaded with chocolate chunks, served with chocolate syrup drizzle.',
+        _id: '66810c9c7f1a0e001f3e0991',
+        name: 'Double Chocolate Muffin',
+        description: 'Decadent dark chocolate muffin with chocolate chunks.',
         category: 'Desserts',
-        price: 4.90,
-        imageUrl: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=400',
-        isAvailable: true
+        price: 3.50,
+        imageUrl: 'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?q=80&w=400',
+        isAvailable: false // Sold out in mockup
       }
     ];
 
@@ -113,30 +103,30 @@ const seedData = async () => {
     console.log('Seeding Inventory stocks...');
     const inventoryItems = [
       {
-        menuItemId: seededItems[0]._id, // Espresso
+        menuItemId: seededItems[0]._id, // Vanilla Bean Latte
         ingredientName: 'Premium Espresso Coffee Beans',
         stockLevel: 50.0,
         unit: 'kg',
         reorderLevel: 10.0
       },
       {
-        menuItemId: seededItems[1]._id, // Caramel Macchiato
-        ingredientName: 'Caramel Drizzle Bottles',
+        menuItemId: seededItems[1]._id, // Nitro Cold Brew
+        ingredientName: 'Nitro Kegs',
         stockLevel: 12,
         unit: 'units',
         reorderLevel: 3
       },
       {
-        menuItemId: seededItems[4]._id, // Pizza
-        ingredientName: 'Mozzarella Shredded Cheese',
+        menuItemId: seededItems[2]._id, // Croissant
+        ingredientName: 'Salted Caramel Croissants Stock',
         stockLevel: 45.0,
-        unit: 'kg',
+        unit: 'units',
         reorderLevel: 8.0
       },
       {
-        menuItemId: seededItems[5]._id, // Burger
-        ingredientName: 'Gourmet Beef Burger Patties',
-        stockLevel: 6, // Low stock on purpose to trigger dashboard alerts!
+        menuItemId: seededItems[5]._id, // Double Chocolate Muffin
+        ingredientName: 'Double Chocolate Muffin Stock',
+        stockLevel: 0, // Low/Zero stock to reflect sold out status
         unit: 'units',
         reorderLevel: 10
       },

@@ -47,11 +47,11 @@ const renderMenu = (items) => {
     const buttonHtml = isSoldOut
       ? `
         <button class="btn btn-outline" style="flex: 1; text-align: center; justify-content: center; font-size: 0.8rem; padding: 0.4rem 0.6rem; color:var(--gray); border-color:var(--gray-light); cursor:not-allowed;" disabled>Customize</button>
-        <button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; background:var(--gray-light); color:var(--gray); cursor:not-allowed;" disabled>+</button>
+        <button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; background:var(--gray-light); color:var(--gray); cursor:not-allowed;" disabled>Add</button>
       `
       : `
         <a href="product.html?id=${item._id}" class="btn btn-outline" style="flex: 1; text-align: center; justify-content: center; font-size: 0.8rem; padding: 0.4rem 0.6rem;">Customize</a>
-        <button onclick="quickAddToCart('${item._id}', '${item.name}', ${mock.price}, '${item.category}')" class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">+</button>
+        <button onclick="quickAddToCart('${item._id}', '${item.name}', ${mock.price}, '${item.category}')" class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Add</button>
       `;
 
     const opacityStyle = isSoldOut ? 'opacity: 0.6;' : '';
@@ -61,9 +61,9 @@ const renderMenu = (items) => {
         ${badgeHtml}
         <img src="${item.imageUrl || 'https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600'}" alt="${item.name}">
         <div class="product-card-body">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 0.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 0.5rem; gap: 0.5rem;">
             <h4 style="font-family: var(--font-heading); margin-bottom: 0; font-size:0.95rem; font-weight:700;">${item.name}</h4>
-            <span style="font-weight: 700; color: var(--primary); font-size: 0.95rem;">$${mock.price.toFixed(2)}</span>
+            <span style="font-weight: 700; color: var(--primary); font-size: 0.95rem; white-space: nowrap;">$${mock.price.toFixed(2)}</span>
           </div>
           <p style="font-size:0.75rem; color:var(--gray); margin-bottom:1rem; line-height:1.4;">${item.description.substr(0, 80)}...</p>
           <div class="card-actions-row" style="display: flex; gap: 0.5rem; width: 100%;">
@@ -77,7 +77,7 @@ const renderMenu = (items) => {
 
 // Quick add standard item to cart directly from catalog
 const quickAddToCart = (id, name, price, category) => {
-  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const cart = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
   
   // Prevent duplicate additions, increment count instead
   const existing = cart.find(item => item._id === id && item.size === 'Regular');
@@ -100,7 +100,7 @@ const quickAddToCart = (id, name, price, category) => {
     });
   }
   
-  localStorage.setItem('cart', JSON.stringify(cart));
+  localStorage.setItem(getCartKey(), JSON.stringify(cart));
   
   if (typeof updateCartBadge === 'function') updateCartBadge();
   if (typeof renderCartItems === 'function') renderCartItems();
@@ -113,9 +113,13 @@ const quickAddToCart = (id, name, price, category) => {
 };
 
 // Handle category filter
-const filterByCategory = (category) => {
+const filterByCategory = (category, event) => {
   document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-  event.target.classList.add('active');
+  
+  const targetElement = (event && event.currentTarget) || (window.event && window.event.srcElement);
+  if (targetElement) {
+    targetElement.classList.add('active');
+  }
 
   if (category === 'All') {
     renderMenu(menuItems);
@@ -302,7 +306,7 @@ const handleAddToCartSubmit = (event) => {
   });
   if (extraCheese) unitPrice += 1.20;
 
-  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const cart = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
   
   const cartItem = {
     _id: activeItem._id,
@@ -320,7 +324,7 @@ const handleAddToCartSubmit = (event) => {
   };
 
   cart.push(cartItem);
-  localStorage.setItem('cart', JSON.stringify(cart));
+  localStorage.setItem(getCartKey(), JSON.stringify(cart));
   updateCartBadge();
 
   alert(`${activeItem.name} added to cart!`);

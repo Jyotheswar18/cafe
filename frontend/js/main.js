@@ -22,9 +22,15 @@ const logoutUser = () => {
   window.location.href = 'index.html';
 };
 
+const getCartKey = () => {
+  const user = getLoggedUser();
+  const userId = user ? (user.id || user._id) : null;
+  return userId ? `cart_${userId}` : 'cart';
+};
+
 // Update cart badge indicator
 const updateCartBadge = () => {
-  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const cart = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
   const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
   const badge = document.getElementById('cart-badge-count');
   if (badge) {
@@ -37,12 +43,12 @@ const updateCartBadge = () => {
 document.addEventListener('DOMContentLoaded', () => {
   const token = getAuthToken();
   const user = getLoggedUser();
-  
+
   // Enforce authentication gate based on user workflow diagram
   // Since index.html is the Login page now, the default empty path '/' serves the Login page.
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
   const publicPages = ['index.html', 'register.html'];
-  
+
   if (!token && !publicPages.includes(currentPage)) {
     window.location.href = 'index.html';
     return;

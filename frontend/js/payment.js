@@ -9,7 +9,7 @@ const processPaymentSubmit = async (event) => {
   }
 
   // Load cart and checkout specifications
-  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const cart = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
   const details = JSON.parse(localStorage.getItem('checkout_details') || '{}');
 
   const payload = {
@@ -42,7 +42,7 @@ const processPaymentSubmit = async (event) => {
 
     if (data.success) {
       // Clear shopping cart and temporary checkout values
-      localStorage.removeItem('cart');
+      localStorage.removeItem(getCartKey());
       localStorage.removeItem('checkout_details');
       updateCartBadge();
 
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (payForm) payForm.addEventListener('submit', processPaymentSubmit);
 
   // Pre-fill payment total summary
-  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const cart = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
   const details = JSON.parse(localStorage.getItem('checkout_details') || '{}');
   const subtotal = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const tax = subtotal * 0.08;
